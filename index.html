@@ -1371,9 +1371,9 @@
       <!-- QUICK STATS STRIP -->
       <div class="stats reveal" aria-label="Portfolio highlights">
         <div class="stat">
-          <strong>06</strong>
+          <strong>07</strong>
           <span>Featured projects</span>
-          <small>8 public repos</small>
+          <small>9 public repos</small>
         </div>
         <div class="stat">
           <strong>BTech</strong>
@@ -1411,9 +1411,9 @@
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All projects (6)</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (5)</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (3)</button>
+          <button type="button" data-filter="all" aria-pressed="true">All projects (7)</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (6)</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (4)</button>
           <button type="button" data-filter="live" aria-pressed="false">Live demo (1)</button>
         </div>
 
@@ -1449,7 +1449,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>01 / 06</span>
+                <span>01 / 07</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>CodeSight AI</h3>
@@ -1510,7 +1510,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>02 / 06</span>
+                <span>02 / 07</span>
                 <span class="label">Featured · Python &amp; RAG</span>
               </div>
               <h3>DocPulse</h3>
@@ -1538,7 +1538,66 @@
             </div>
           </article>
 
-          <!-- Project 3: GitHub Profile Analyzer API -->
+          <!-- Featured 3: PRGuard -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram">
+                <span class="diagram-label">PRGuard / Webhook Review Flow</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="PRGuard workflow: Webhook HMAC to Static plus Queue to Inline PR Review">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">PR Webhook</text>
+                    <text x="211" y="76">Static + Queue</text>
+                    <text x="355" y="76">PR Review</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">HMAC + DEDUPE</text>
+                    <text x="211" y="94">ANALYZE</text>
+                    <text x="355" y="94">VERIFY + FP</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>03 / 07</span>
+                <span class="label">Featured · DevTools &amp; Security</span>
+              </div>
+              <h3>PRGuard</h3>
+              <div class="subtitle">GitHub Webhook Auto-Reviewer &amp; Static-Analysis Hybrid</div>
+              <p>
+                Automated pull-request reviewer built as the production v2 evolution of CodeSight AI — verifies HMAC-SHA256 GitHub webhooks, deduplicates retries, queues jobs via BullMQ + Redis, runs 13 diff-scoped static analysis rules with enclosing scope context, and tracks false-positive feedback.
+              </p>
+              <details>
+                <summary>Architecture &amp; benchmark details</summary>
+                <p>
+                  TypeScript + Node.js/Express with raw-body HMAC verification, sliding-window rate limiting, BullMQ/Redis async worker (+ in-process fallback), PostgreSQL schema (<code>sql/schema.sql</code>), optional Semgrep &amp; Groq LLM verification, Docker Compose, GitHub Actions CI, and 6/6 passing <code>node:test</code> checks. 12-PR benchmark: <strong>100.0% precision / 100.0% recall / 0.0% FPR</strong> (100% noise reduction vs. unfiltered static and naive regex baselines, 0.12 ms avg latency).
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">GitHub Webhooks</span>
+                <span class="tag">BullMQ</span>
+                <span class="tag">Redis</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/prguard" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: GitHub Profile Analyzer API -->
           <article class="project reveal" data-cat="backend">
             <div class="diagram alt">
               <span class="diagram-label">Profile Analyzer / Architecture Flow</span>
@@ -1567,7 +1626,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>03 / 06</span>
+                <span>04 / 07</span>
                 <span class="label">Backend · MIT</span>
               </div>
               <h3>Profile Analyzer API</h3>
@@ -1624,7 +1683,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>04 / 06</span>
+                <span>05 / 07</span>
                 <span class="label">Pinned · AI Analytics</span>
               </div>
               <h3>Obsidian Race Intelligence</h3>
@@ -1680,7 +1739,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>05 / 06</span>
+                <span>06 / 07</span>
                 <span class="label">Pinned · AI Workspace</span>
               </div>
               <h3>ProMotion</h3>
@@ -1736,7 +1795,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>06 / 06</span>
+                <span>07 / 07</span>
                 <span class="label">Sports Intelligence</span>
               </div>
               <h3>Obsidian Football</h3>
@@ -1903,6 +1962,8 @@
               <span class="tag">Express</span>
               <span class="tag">FastAPI</span>
               <span class="tag">REST APIs</span>
+              <span class="tag">BullMQ</span>
+              <span class="tag">Webhooks / HMAC</span>
               <span class="tag">Swagger / OpenAPI</span>
               <span class="tag">JWT &amp; bcrypt</span>
               <span class="tag">Helmet</span>
