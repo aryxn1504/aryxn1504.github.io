@@ -1371,9 +1371,9 @@
       <!-- QUICK STATS STRIP -->
       <div class="stats reveal" aria-label="Portfolio highlights">
         <div class="stat">
-          <strong>08</strong>
+          <strong>09</strong>
           <span>Featured projects</span>
-          <small>10 public repos</small>
+          <small>11 public repos</small>
         </div>
         <div class="stat">
           <strong>BTech</strong>
@@ -1411,9 +1411,9 @@
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All projects (8)</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (7)</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (5)</button>
+          <button type="button" data-filter="all" aria-pressed="true">All projects (9)</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (8)</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (6)</button>
           <button type="button" data-filter="live" aria-pressed="false">Live demo (2)</button>
         </div>
 
@@ -1449,7 +1449,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>01 / 08</span>
+                <span>01 / 09</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>CodeSight AI</h3>
@@ -1510,7 +1510,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>02 / 08</span>
+                <span>02 / 09</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>DocPulse</h3>
@@ -1570,7 +1570,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>03 / 08</span>
+                <span>03 / 09</span>
                 <span class="label">Featured · DevTools &amp; Security</span>
               </div>
               <h3>PRGuard</h3>
@@ -1629,7 +1629,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>04 / 08</span>
+                <span>04 / 09</span>
                 <span class="label">Featured · Streaming ML &amp; SRE</span>
               </div>
               <h3>LogSentinel</h3>
@@ -1657,7 +1657,66 @@
             </div>
           </article>
 
-          <!-- Project 5: GitHub Profile Analyzer API -->
+          <!-- Featured 5: DriftWatch -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram">
+                <span class="diagram-label">DriftWatch / MLOps Lifecycle</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="DriftWatch workflow: Live Predict to PSI KS JS Drift to Retrain Rollback">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Model API</text>
+                    <text x="211" y="76">PSI · KS · JS</text>
+                    <text x="355" y="76">Registry</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">LOG + SERVE</text>
+                    <text x="211" y="94">DRIFT CHECK</text>
+                    <text x="355" y="94">RETRAIN / RB</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>05 / 09</span>
+                <span class="label">Featured · MLOps &amp; Monitoring</span>
+              </div>
+              <h3>DriftWatch</h3>
+              <div class="subtitle">MLOps &amp; Statistical Model Drift Platform</div>
+              <p>
+                Lightweight model serving and monitoring dashboard wrapping scikit-learn classifiers — logs predictions &amp; latency, computes PSI, two-sample KS-tests, and Jensen-Shannon divergence with dual distribution histograms, triggers Champion/Challenger retraining, and enables one-click version rollback.
+              </p>
+              <details>
+                <summary>Architecture &amp; scenario results</summary>
+                <p>
+                  Python + FastAPI + <code>scipy</code> + <code>scikit-learn</code>, SQLite local store + PostgreSQL schema (<code>sql/schema.sql</code>), Docker Compose, Render blueprint, GitHub Actions CI, and 4/4 passing pytest tests. Scenario results: <code>healthy</code> (0/6 severe, PSI 0.0291), <code>covariate_drift</code> (6/6 severe, PSI 3.282), <code>severe_drift</code> (6/6 severe, PSI 9.7793), and honest documentation of why pure <code>concept_drift</code> requires delayed labels.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">SciPy</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag">MLOps</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/driftwatch" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: GitHub Profile Analyzer API -->
           <article class="project reveal" data-cat="backend">
             <div class="diagram alt">
               <span class="diagram-label">Profile Analyzer / Architecture Flow</span>
@@ -1686,7 +1745,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>05 / 08</span>
+                <span>06 / 09</span>
                 <span class="label">Backend · MIT</span>
               </div>
               <h3>Profile Analyzer API</h3>
@@ -1743,7 +1802,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>06 / 08</span>
+                <span>07 / 09</span>
                 <span class="label">Pinned · AI Analytics</span>
               </div>
               <h3>Obsidian Race Intelligence</h3>
@@ -1799,7 +1858,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>07 / 08</span>
+                <span>08 / 09</span>
                 <span class="label">Pinned · AI Workspace</span>
               </div>
               <h3>ProMotion</h3>
@@ -1855,7 +1914,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>08 / 08</span>
+                <span>09 / 09</span>
                 <span class="label">Sports Intelligence</span>
               </div>
               <h3>Obsidian Football</h3>
@@ -1991,6 +2050,8 @@
               <span class="tag">Machine Learning</span>
               <span class="tag">Isolation Forest</span>
               <span class="tag">scikit-learn</span>
+              <span class="tag">SciPy</span>
+              <span class="tag">MLOps / Drift</span>
               <span class="tag">Deep Learning</span>
               <span class="tag">Generative AI</span>
               <span class="tag">RAG &amp; Evals</span>
