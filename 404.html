@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en" data-theme="night"> <head><!-- Global Metadata --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v4.16.19"><!-- Primary Meta Tags --><title>404: Not Found</title><meta name="title" content="404: Not Found"><meta name="description" content="Aryan Goud — AI/ML engineer and full stack developer (BTech at TKREC, Hyderabad). Explore full-stack AI platforms, backend APIs, skills, and verified certifications."><!-- Open Graph / Facebook --><meta property="og:type" content="website"><meta property="og:url" content="https://aryxn1504.github.io/404/"><meta property="og:title" content="404: Not Found"><meta property="og:description" content="Aryan Goud — AI/ML engineer and full stack developer (BTech at TKREC, Hyderabad). Explore full-stack AI platforms, backend APIs, skills, and verified certifications."><meta property="og:image" content="https://aryxn1504.github.io/codesight.jpg"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://aryxn1504.github.io/404/"><meta property="twitter:title" content="404: Not Found"><meta property="twitter:description" content="Aryan Goud — AI/ML engineer and full stack developer (BTech at TKREC, Hyderabad). Explore full-stack AI platforms, backend APIs, skills, and verified certifications."><meta property="twitter:image" content="https://aryxn1504.github.io/codesight.jpg"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script>
+      (() => {
+        const applyStoredTheme = () => {
+          try {
+            const saved = localStorage.getItem("astrofy-theme");
+            document.documentElement.setAttribute("data-theme", saved === "lofi" ? "lofi" : "night");
+          } catch (_) {
+            document.documentElement.setAttribute("data-theme", "night");
+          }
+        };
+        applyStoredTheme();
+        document.addEventListener("astro:after-swap", applyStoredTheme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/_page_.CMshAPUp.css">
+<style>.time-line-container>div:last-child .education__time>.education__line{display:none}.astro-route-announcer{position:absolute;left:0;top:0;clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}html.theme-switching *,html.theme-switching *:before,html.theme-switching *:after{transition:none!important}
+</style><script type="module" src="/_astro/hoisted.CCwx9WFb.js"></script></head> <body> <div class="bg-base-100 drawer lg:drawer-open"> <input id="my-drawer" type="checkbox" class="drawer-toggle"> <div class="drawer-content bg-base-100 flex flex-col min-h-screen"> <div class="sticky lg:hidden top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"> <div class="navbar"> <div class="navbar-start"> <label for="my-drawer" class="btn btn-square btn-ghost" aria-label="Open menu"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </label> </div> <div class="navbar-center"> <a class="btn btn-ghost normal-case text-xl font-bold" href="/">Aryan Goud ⚡</a> </div> <div class="navbar-end"> <button type="button" data-theme-toggle class="btn btn-square btn-ghost text-lg" aria-label="Toggle theme"> <span data-theme-icon aria-hidden="true">☼</span> </button> </div> </div> </div> <div class="md:flex md:justify-center grow"> <main class="p-6 pt-10 lg:max-w-[900px] w-full max-w-[100vw]">  <div class="text-center"> <h1 class="text-9xl font-bold mb-4">🏝</h1> <h1 class="text-9xl font-bold mb-2">404</h1> <h3 class="text-2xl">The page you're looking for couldn't be found.</h3> <a class="btn btn-accent mt-9" href="/">Home</a> </div>  </main> </div> <footer class="footer footer-center block mb-6 pt-10 text-sm"> <div class="pb-1">
+&copy; 2026 Aryan Goud · Hyderabad, India
+</div> <div class="inline opacity-70">
+Built with <a href="https://github.com/manuelernestog/astrofy" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline">Astrofy Template ⚡</a> </div> </footer> </div>  </div>  <script>
+      (() => {
+        const bindThemeToggle = () => {
+          const buttons = document.querySelectorAll("[data-theme-toggle]");
+          const syncLabels = () => {
+            const isLight = document.documentElement.getAttribute("data-theme") === "lofi";
+            buttons.forEach((btn) => {
+              btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+              btn.setAttribute("title", isLight ? "Switch to dark theme" : "Switch to light theme");
+              const icon = btn.querySelector("[data-theme-icon]");
+              if (icon) icon.textContent = isLight ? "☾" : "☼";
+            });
+          };
+          syncLabels();
+          buttons.forEach((btn) => {
+            btn.onclick = () => {
+              const root = document.documentElement;
+              const current = root.getAttribute("data-theme");
+              const next = current === "lofi" ? "night" : "lofi";
+              root.classList.add("theme-switching");
+              root.setAttribute("data-theme", next);
+              try { localStorage.setItem("astrofy-theme", next); } catch (_) {}
+              syncLabels();
+              requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
+            };
+          });
+        };
+        bindThemeToggle();
+        document.addEventListener("astro:page-load", bindThemeToggle);
+      })();
+    </script> </body> </html>

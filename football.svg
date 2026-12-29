@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 422" width="750" height="422">
+  <defs>
+    <radialGradient id="bgGlow" cx="65%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#194359" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#0d1b30" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0b1220"/>
+    </radialGradient>
+    <radialGradient id="heat1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5ce1cd" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5ce1cd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heat2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6b9bff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#6b9bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="750" height="422" fill="url(#bgGlow)"/>
+  <!-- subtle dot grid -->
+  <g fill="#ffffff" fill-opacity="0.04">
+    <circle cx="60" cy="60" r="1.5"/><circle cx="120" cy="60" r="1.5"/><circle cx="180" cy="60" r="1.5"/>
+    <circle cx="570" cy="60" r="1.5"/><circle cx="630" cy="60" r="1.5"/><circle cx="690" cy="60" r="1.5"/>
+    <circle cx="60" cy="360" r="1.5"/><circle cx="120" cy="360" r="1.5"/><circle cx="630" cy="360" r="1.5"/><circle cx="690" cy="360" r="1.5"/>
+  </g>
+  <!-- tactical pitch frame -->
+  <g transform="translate(115,61)">
+    <rect width="520" height="300" rx="14" fill="#0f1d32" fill-opacity="0.72" stroke="#5ce1cd" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- heatmap blobs -->
+    <ellipse cx="345" cy="145" rx="95" ry="70" fill="url(#heat1)"/>
+    <ellipse cx="170" cy="190" rx="80" ry="60" fill="url(#heat2)"/>
+    <!-- pitch markings -->
+    <line x1="260" y1="16" x2="260" y2="284" stroke="#6b9bff" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="260" cy="150" r="44" fill="none" stroke="#6b9bff" stroke-opacity="0.35" stroke-width="1.5"/>
+    <circle cx="260" cy="150" r="3" fill="#5ce1cd"/>
+    <rect x="16" y="72" width="76" height="156" fill="none" stroke="#6b9bff" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="16" y="108" width="32" height="84" fill="none" stroke="#6b9bff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="428" y="72" width="76" height="156" fill="none" stroke="#6b9bff" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="472" y="108" width="32" height="84" fill="none" stroke="#6b9bff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <!-- passing vectors -->
+    <g fill="none" stroke="#5ce1cd" stroke-width="2.2" filter="url(#glow)">
+      <path d="M98 188 Q165 130 228 168" stroke-dasharray="6 4"/>
+      <path d="M228 168 Q295 95 362 126"/>
+      <path d="M362 126 L448 148" stroke-dasharray="5 4"/>
+      <path d="M170 226 Q260 248 345 198" stroke="#6b9bff"/>
+    </g>
+    <!-- nodes -->
+    <g>
+      <circle cx="98" cy="188" r="7" fill="#0b1220" stroke="#6b9bff" stroke-width="2.5"/>
+      <circle cx="228" cy="168" r="8" fill="#0b1220" stroke="#5ce1cd" stroke-width="2.5"/>
+      <circle cx="362" cy="126" r="9" fill="#5ce1cd" fill-opacity="0.25" stroke="#5ce1cd" stroke-width="2.5"/>
+      <circle cx="362" cy="126" r="3.5" fill="#5ce1cd"/>
+      <circle cx="448" cy="148" r="7" fill="#0b1220" stroke="#5ce1cd" stroke-width="2.5"/>
+      <circle cx="170" cy="226" r="6" fill="#0b1220" stroke="#6b9bff" stroke-width="2"/>
+      <circle cx="345" cy="198" r="6" fill="#0b1220" stroke="#6b9bff" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
