@@ -1371,9 +1371,9 @@
       <!-- QUICK STATS STRIP -->
       <div class="stats reveal" aria-label="Portfolio highlights">
         <div class="stat">
-          <strong>07</strong>
+          <strong>08</strong>
           <span>Featured projects</span>
-          <small>9 public repos</small>
+          <small>10 public repos</small>
         </div>
         <div class="stat">
           <strong>BTech</strong>
@@ -1411,9 +1411,9 @@
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All projects (7)</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (6)</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (4)</button>
+          <button type="button" data-filter="all" aria-pressed="true">All projects (8)</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (7)</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (5)</button>
           <button type="button" data-filter="live" aria-pressed="false">Live demo (2)</button>
         </div>
 
@@ -1449,7 +1449,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>01 / 07</span>
+                <span>01 / 08</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>CodeSight AI</h3>
@@ -1510,7 +1510,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>02 / 07</span>
+                <span>02 / 08</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>DocPulse</h3>
@@ -1570,7 +1570,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>03 / 07</span>
+                <span>03 / 08</span>
                 <span class="label">Featured · DevTools &amp; Security</span>
               </div>
               <h3>PRGuard</h3>
@@ -1598,7 +1598,66 @@
             </div>
           </article>
 
-          <!-- Project 4: GitHub Profile Analyzer API -->
+          <!-- Featured 4: LogSentinel -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram alt">
+                <span class="diagram-label">LogSentinel / Streaming ML Flow</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="LogSentinel workflow: Redis Streams to Isolation Forest to Root-Cause Alert">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Log Stream</text>
+                    <text x="211" y="76">IsoForest</text>
+                    <text x="355" y="76">Alert + RCA</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">REDIS + MINE</text>
+                    <text x="211" y="94">DETECT</text>
+                    <text x="355" y="94">WEBHOOK</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>04 / 08</span>
+                <span class="label">Featured · Streaming ML &amp; SRE</span>
+              </div>
+              <h3>LogSentinel</h3>
+              <div class="subtitle">Real-Time Log Anomaly Detection Engine</div>
+              <p>
+                Event-driven SRE observability platform ingesting structured logs over Redis Streams, mining Drain-style log templates to catch rare crash signatures, extracting sliding-window latency/error features, flagging anomalies with Isolation Forest + z-scores, and dispatching cooldown-deduplicated root-cause alerts.
+              </p>
+              <details>
+                <summary>Architecture &amp; benchmark details</summary>
+                <p>
+                  Python + FastAPI + <code>scikit-learn</code> Isolation Forest (120 trees), Redis Streams adapter (+ in-process fallback), TimescaleDB hypertable schema (<code>sql/schema.sql</code>), Docker Compose, GitHub Actions CI, 6/6 passing pytest tests, and a live chaos-injection canvas dashboard. 44-window incident benchmark: <strong>0.976 F1 · 100.0% recall · 95.2% precision · 4.2% FAR</strong> (vs. static threshold missing subtle degradations at 90.0% recall and z-score firing 12.5% FAR).
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag">Redis Streams</span>
+                <span class="tag">TimescaleDB</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/logsentinel" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: GitHub Profile Analyzer API -->
           <article class="project reveal" data-cat="backend">
             <div class="diagram alt">
               <span class="diagram-label">Profile Analyzer / Architecture Flow</span>
@@ -1627,7 +1686,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>04 / 07</span>
+                <span>05 / 08</span>
                 <span class="label">Backend · MIT</span>
               </div>
               <h3>Profile Analyzer API</h3>
@@ -1684,7 +1743,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>05 / 07</span>
+                <span>06 / 08</span>
                 <span class="label">Pinned · AI Analytics</span>
               </div>
               <h3>Obsidian Race Intelligence</h3>
@@ -1740,7 +1799,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>06 / 07</span>
+                <span>07 / 08</span>
                 <span class="label">Pinned · AI Workspace</span>
               </div>
               <h3>ProMotion</h3>
@@ -1796,7 +1855,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>07 / 07</span>
+                <span>08 / 08</span>
                 <span class="label">Sports Intelligence</span>
               </div>
               <h3>Obsidian Football</h3>
@@ -1930,6 +1989,8 @@
             <h3>AI &amp; Data</h3>
             <div class="tags">
               <span class="tag">Machine Learning</span>
+              <span class="tag">Isolation Forest</span>
+              <span class="tag">scikit-learn</span>
               <span class="tag">Deep Learning</span>
               <span class="tag">Generative AI</span>
               <span class="tag">RAG &amp; Evals</span>
@@ -1979,6 +2040,8 @@
               <span class="tag">PostgreSQL</span>
               <span class="tag">MySQL</span>
               <span class="tag">Redis</span>
+              <span class="tag">Redis Streams</span>
+              <span class="tag">TimescaleDB</span>
               <span class="tag">AWS</span>
               <span class="tag">Azure</span>
               <span class="tag">Docker</span>
