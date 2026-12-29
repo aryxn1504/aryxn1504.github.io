@@ -1371,9 +1371,9 @@
       <!-- QUICK STATS STRIP -->
       <div class="stats reveal" aria-label="Portfolio highlights">
         <div class="stat">
-          <strong>10</strong>
+          <strong>15</strong>
           <span>Featured projects</span>
-          <small>12 public repos</small>
+          <small>17 public repos</small>
         </div>
         <div class="stat">
           <strong>BTech</strong>
@@ -1411,9 +1411,9 @@
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All projects (10)</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (9)</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (6)</button>
+          <button type="button" data-filter="all" aria-pressed="true">All projects (15)</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (14)</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (10)</button>
           <button type="button" data-filter="live" aria-pressed="false">Live demo (2)</button>
         </div>
 
@@ -1449,7 +1449,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>01 / 10</span>
+                <span>01 / 15</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>CodeSight AI</h3>
@@ -1510,7 +1510,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>02 / 10</span>
+                <span>02 / 15</span>
                 <span class="label">Featured · Live Demo</span>
               </div>
               <h3>DocPulse</h3>
@@ -1570,7 +1570,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>03 / 10</span>
+                <span>03 / 15</span>
                 <span class="label">Featured · DevTools &amp; Security</span>
               </div>
               <h3>PRGuard</h3>
@@ -1629,7 +1629,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>04 / 10</span>
+                <span>04 / 15</span>
                 <span class="label">Featured · Streaming ML &amp; SRE</span>
               </div>
               <h3>LogSentinel</h3>
@@ -1688,7 +1688,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>05 / 10</span>
+                <span>05 / 15</span>
                 <span class="label">Featured · MLOps &amp; Monitoring</span>
               </div>
               <h3>DriftWatch</h3>
@@ -1747,7 +1747,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>06 / 10</span>
+                <span>06 / 15</span>
                 <span class="label">Featured · Computer Vision</span>
               </div>
               <h3>SightTrack</h3>
@@ -1771,6 +1771,301 @@
               </div>
               <div class="projectlinks">
                 <a class="textlink" href="https://github.com/aryxn1504/sighttrack" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 7: VectorDB-Lite -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram">
+                <span class="diagram-label">VectorDB-Lite / HNSW + SQ8 Flow</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="VectorDB-Lite workflow: Embeddings to HNSW plus SQ8 graph to Recall QPS search">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Vectors</text>
+                    <text x="211" y="76">HNSW + SQ8</text>
+                    <text x="355" y="76">ANN Search</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">QUANTIZE INT8</text>
+                    <text x="211" y="94">LAYER GRAPH</text>
+                    <text x="355" y="94">RECALL@10</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>07 / 15</span>
+                <span class="label">Featured · Vector Systems</span>
+              </div>
+              <h3>VectorDB-Lite</h3>
+              <div class="subtitle">From-Scratch HNSW Vector Search &amp; SQ8 Quantizer</div>
+              <p>
+                Approximate nearest-neighbor vector search engine built from scratch in Python + NumPy — featuring multi-layer HNSW graphs, Malkov-Yashunin heuristic neighbor pruning, symmetric <code>int8</code> scalar quantization (4x vector compression), persistence, and a live Recall@10 vs. QPS benchmark dashboard.
+              </p>
+              <details>
+                <summary>Architecture &amp; measured benchmark</summary>
+                <p>
+                  FastAPI service + interactive query explorer tuning <code>ef_search</code> against exact cosine search, 4/4 passing pytest checks, Docker Compose, and CI. Measured on 1,000 64-dim vectors: <strong>99.0% Recall@10</strong> at <code>ef=48</code> (<strong>100.0%</strong> at <code>ef=96</code>), while SQ8 reduces vector storage <strong>4x</strong> (250 KB → 62.5 KB) with 98.5%–98.8% recall.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">HNSW</span>
+                <span class="tag">SQ8 int8</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">pytest</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/vectordb-lite" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 8: TokenGate -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram alt">
+                <span class="diagram-label">TokenGate / LLM Proxy Flow</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="TokenGate workflow: Guardrail inspect to Semantic cache to Multi-provider failover">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Guardrails</text>
+                    <text x="211" y="76">Cosine Cache</text>
+                    <text x="355" y="76">LLM Router</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">BLOCK + PII</text>
+                    <text x="211" y="94">SIM >= 0.84</text>
+                    <text x="355" y="94">429 FAILOVER</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>08 / 15</span>
+                <span class="label">Featured · LLMOps Infra</span>
+              </div>
+              <h3>TokenGate</h3>
+              <div class="subtitle">LLM Gateway with Semantic Caching &amp; Failover</div>
+              <p>
+                OpenAI-compatible <code>/v1/chat/completions</code> gateway featuring semantic cosine caching for paraphrased prompts, prompt-injection &amp; PII redaction guardrails, per-tenant RPM/token budgets, and automatic <code>429</code> failover across Groq, Gemini, and local fallback.
+              </p>
+              <details>
+                <summary>Architecture &amp; 100-prompt replay benchmark</summary>
+                <p>
+                  FastAPI proxy with 256-dim n-gram cosine cache, sliding-window rate limiter, chaos <code>429</code> toggle, and 4/4 passing pytest tests. 100-prompt replay benchmark: <strong>87.8% cache hit rate</strong>, <strong>87.6% cost saved</strong>, p95 latency reduced from 68.0 ms to 42.0 ms, <strong>100% 429 failover</strong>, and <strong>10/10</strong> injection probes blocked.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Semantic Cache</span>
+                <span class="tag">Guardrails</span>
+                <span class="tag">LLMOps</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/tokengate" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 9: EvalLoop -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram">
+                <span class="diagram-label">EvalLoop / Agentic Fix Loop</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="EvalLoop workflow: Plan and search to Patch and pytest to HITL approve">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Plan + Search</text>
+                    <text x="211" y="76">Patch + Test</text>
+                    <text x="355" y="76">HITL Gate</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">REPRODUCE</text>
+                    <text x="211" y="94">SANDBOX PYTEST</text>
+                    <text x="355" y="94">DIFF APPROVE</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>09 / 15</span>
+                <span class="label">Featured · Agentic AI</span>
+              </div>
+              <h3>EvalLoop</h3>
+              <div class="subtitle">Multi-Agent Debugging Workbench &amp; Trace Replay</div>
+              <p>
+                Stateful Planner → Search → Patcher → Sandboxed Pytest Runner workbench with bounded retries, unified diff generation, Human-in-the-Loop (HITL) approval gates, and step-by-step execution trace replay across 10 real buggy Python suites.
+              </p>
+              <details>
+                <summary>Architecture &amp; 10-task benchmark</summary>
+                <p>
+                  Executes real isolated <code>pytest</code> subprocesses with infinite-loop timeout protection and post-approval verification. Measured 10-task benchmark: <strong>100.0% agentic solve rate</strong> (1.4 avg iterations) vs. <strong>60.0% single-shot</strong> baseline, cleanly recovering edge-case failures on iteration 2.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Agentic AI</span>
+                <span class="tag">pytest</span>
+                <span class="tag">HITL</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/evalloop" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 10: PulseBench -->
+          <article class="project featured reveal" data-cat="ai backend">
+            <div class="projectvisual">
+              <div class="diagram alt">
+                <span class="diagram-label">PulseBench / Voice Latency Pipeline</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="PulseBench workflow: Energy VAD to WS Stream and Barge-In to Rubric Score">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">Mic + VAD</text>
+                    <text x="211" y="76">WS Stream</text>
+                    <text x="355" y="76">Scorecard</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">PCM16 ENERGY</text>
+                    <text x="211" y="94">BARGE-IN</text>
+                    <text x="355" y="94">WATERFALL</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>10 / 15</span>
+                <span class="label">Featured · Voice AI</span>
+              </div>
+              <h3>PulseBench</h3>
+              <div class="subtitle">Real-Time Voice Mock Interviewer &amp; Latency Waterfall</div>
+              <p>
+                Bidirectional WebSocket voice/text technical mock interviewer with RMS energy VAD, instant barge-in TTS interruption, role-specific adaptive follow-ups (AI/ML, Backend, Full-Stack), live stage latency waterfall, and end-of-call rubric scoring.
+              </p>
+              <details>
+                <summary>Architecture &amp; verification</summary>
+                <p>
+                  FastAPI WebSocket backend + NumPy PCM16 <code>EnergyVAD</code> + browser Web Speech API &amp; <code>speechSynthesis</code> UI tracking VAD → STT → TTFT → First Audio latency per turn (222.1 ms simulated end-to-end turn) and verified with pytest + Docker + CI.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">WebSockets</span>
+                <span class="tag">Voice VAD</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/pulsebench" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 11: LoRA-SQL -->
+          <article class="project featured reveal" data-cat="ai">
+            <div class="projectvisual">
+              <div class="diagram">
+                <span class="diagram-label">LoRA-SQL / PEFT + SQLite Eval</span>
+                <svg viewBox="0 0 420 160" role="img" aria-label="LoRA-SQL workflow: PyTorch LoRA rank-8 to INT8/INT4 Quantize to SQLite Execution">
+                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
+                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
+                    <path d="M122 80H158" stroke-dasharray="5 4"/>
+                    <path d="M150 74l8 6-8 6"/>
+                    <path d="M264 80H300" stroke-dasharray="5 4"/>
+                    <path d="M292 74l8 6-8 6"/>
+                  </g>
+                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+                    <text x="66" y="76">LoRA r=8</text>
+                    <text x="211" y="76">INT8 / INT4</text>
+                    <text x="355" y="76">SQLite Eval</text>
+                  </g>
+                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+                    <text x="66" y="94">PYTORCH PEFT</text>
+                    <text x="211" y="94">QUANTIZE</text>
+                    <text x="355" y="94">EXEC MATCH</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="projectbody">
+              <div class="projectmeta">
+                <span>11 / 15</span>
+                <span class="label">Featured · Applied PyTorch</span>
+              </div>
+              <h3>LoRA-SQL</h3>
+              <div class="subtitle">Fine-Tuned Small Model &amp; Quantization Benchmark</div>
+              <p>
+                PyTorch + FastAPI workbench implementing a frozen-base <code>LoRALinear</code> adapter (<code>r=8, alpha=16</code>) with INT8 merged weight quantization, a live 10-case SQLite execution accuracy evaluator, and a reproducible 4-bit QLoRA training script for <code>Qwen2.5-1.5B-Instruct</code>.
+              </p>
+              <details>
+                <summary>Architecture &amp; Pareto evaluation</summary>
+                <p>
+                  Demonstrates <strong>3.02% trainable parameters</strong> on a 512×512 projection layer, 2x INT8 weight compression, and live SQLite execution comparison across JOINs, aggregations, and subqueries (Base 3/10 vs. LoRA FP16 10/10 vs. INT4 QLoRA 10/10), verified with PyTorch autograd + API pytest checks.
+                </p>
+              </details>
+              <div class="tags">
+                <span class="tag">PyTorch</span>
+                <span class="tag">LoRA / QLoRA</span>
+                <span class="tag">Quantization</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">pytest</span>
+              </div>
+              <div class="projectlinks">
+                <a class="textlink" href="https://github.com/aryxn1504/lora-sql" target="_blank" rel="noopener noreferrer">Source code ↗</a>
               </div>
             </div>
           </article>
@@ -1804,7 +2099,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>07 / 10</span>
+                <span>12 / 15</span>
                 <span class="label">Backend · MIT</span>
               </div>
               <h3>Profile Analyzer API</h3>
@@ -1861,7 +2156,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>08 / 10</span>
+                <span>13 / 15</span>
                 <span class="label">Pinned · AI Analytics</span>
               </div>
               <h3>Obsidian Race Intelligence</h3>
@@ -1917,7 +2212,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>09 / 10</span>
+                <span>14 / 15</span>
                 <span class="label">Pinned · AI Workspace</span>
               </div>
               <h3>ProMotion</h3>
@@ -1973,7 +2268,7 @@
 
             <div class="projectbody">
               <div class="projectmeta">
-                <span>10 / 10</span>
+                <span>15 / 15</span>
                 <span class="label">Sports Intelligence</span>
               </div>
               <h3>Obsidian Football</h3>
@@ -2112,6 +2407,9 @@
               <span class="tag">SciPy</span>
               <span class="tag">MLOps / Drift</span>
               <span class="tag">Deep Learning</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">LoRA / QLoRA</span>
+              <span class="tag">HNSW</span>
               <span class="tag">Computer Vision</span>
               <span class="tag">OpenCV</span>
               <span class="tag">Generative AI</span>
