@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
@@ -7,8 +7,14 @@
   <meta name="description" content="Aryan Goud — AI/ML engineer and full stack developer (BTech at TKREC, Hyderabad). Explore AI SaaS platforms, backend APIs, skills and certifications.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Aryan Goud | AI/ML &amp; Full Stack Portfolio">
-  <meta property="og:description" content="Full-stack engineering, backend APIs, and Generative AI systems built with TypeScript, Next.js, Node.js, Python, PostgreSQL and Docker.">
+  <meta property="og:description" content="21 featured projects, 5 live demos, and 23 public repos across AI/ML, RAG, LLMOps, Computer Vision, Rust Systems, and Full-Stack Engineering.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aryxn1504.github.io/">
+  <meta property="og:image" content="https://aryxn1504.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aryan Goud | AI/ML &amp; Full Stack Portfolio">
+  <meta name="twitter:description" content="21 featured projects, 5 live demos, and 23 public repos across AI/ML, RAG, LLMOps, Computer Vision, and Full-Stack Engineering.">
+  <meta name="twitter:image" content="https://aryxn1504.github.io/assets/og-image.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000' stroke='%232ef2c8' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='25' fill='%232ef2c8'%3EAG%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -1253,6 +1259,28 @@
       .skillgrid { grid-template-columns: 1fr; }
     }
 
+    .diagram.demo-img { padding: 12px; background: #050507; }
+    .diagram.demo-img img { width: 100%; height: 100%; max-height: 290px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+    .quickstart { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; margin: -62px 0 72px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .quickstart-label { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: 4px; }
+    .quicklink { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); font-size: 12.5px; font-weight: 600; color: var(--ink); transition: border-color .2s, color .2s; }
+    .quicklink:hover { border-color: var(--accent); color: var(--accent); }
+    .filterbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 24px; }
+    .filterbar .filters { margin: 0; }
+    .searchinput { min-width: 240px; flex: 0 1 290px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 13px/1.2 inherit; }
+    .searchinput:focus { outline: none; border-color: var(--accent); }
+    .notesgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .note { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .note h3 { font-size: 19px; margin: 0; letter-spacing: -.025em; }
+    .note p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.7; }
+    .note .metric { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: var(--accent); margin-top: auto; padding-top: 8px; }
+    .copybtn { border: 1px solid var(--line); background: var(--panel2); color: var(--accent); border-radius: 8px; padding: 6px 11px; font: 600 11.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace; cursor: pointer; transition: border-color .2s, background .2s; }
+    .copybtn:hover { border-color: var(--accent); background: var(--panel); }
+    .contactform { display: grid; gap: 10px; margin-top: 18px; }
+    .contactform input, .contactform textarea { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font: 14px/1.4 inherit; }
+    .contactform input:focus, .contactform textarea:focus { outline: none; border-color: var(--accent); }
+    .contactform textarea { min-height: 82px; resize: vertical; }
+    @media (max-width: 900px) { .notesgrid { grid-template-columns: 1fr; } .quickstart { margin-top: -40px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1278,6 +1306,7 @@
 
       <nav class="navlinks" id="navlinks" aria-label="Main navigation">
         <a href="#projects">Projects</a>
+        <a href="#notes">Notes</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Credentials</a>
@@ -1286,7 +1315,7 @@
 
       <div class="navright">
         <button class="iconbtn" id="theme" type="button" aria-label="Switch to light theme" title="Toggle theme">☼</button>
-        <a class="navcontact" href="https://www.linkedin.com/in/daryangoud/" target="_blank" rel="noopener noreferrer">Connect ↗</a>
+        <a class="navcontact" href="./resume.html" target="_blank" rel="noopener noreferrer">Resume ↗</a>
         <button class="iconbtn menubtn" id="menubtn" type="button" aria-label="Open navigation menu" aria-controls="navlinks" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -1307,11 +1336,12 @@
           <p class="role">AI/ML &amp; Full Stack Developer</p>
 
           <p class="intro">
-            I build full-stack web apps, scalable REST APIs, and Generative AI platforms with TypeScript, Next.js, Node.js, Python, PostgreSQL, and Docker. BTech student at TKREC, Hyderabad.
+            B.Tech AI &amp; ML graduate (TKREC, Hyderabad) and former Sales Team Lead at SkillDunia. I build full-stack web apps, scalable REST APIs, RAG &amp; agentic AI systems, and analytics workflows with Python, Rust, TypeScript, SQL, FastAPI, Next.js, and Docker.
           </p>
 
           <div class="actions">
             <a class="btn primary" href="#projects">Explore my work ↓</a>
+            <a class="btn secondary" href="./resume.html" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
             <a class="btn secondary" href="https://github.com/aryxn1504" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="btn secondary" href="https://www.linkedin.com/in/daryangoud/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
@@ -1385,7 +1415,7 @@
           <span>Job simulations</span>
           <small>Forage · Mar 2026</small>
         </div>
-        <a class="stat stat-link" href="mailto:aarryangoud@gmail.com">
+        <a class="stat stat-link" href="mailto:aryangoud2509@gmail.com">
           <div class="stat-icon-row">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -1396,6 +1426,16 @@
           <span>Reach out directly</span>
           <small>Send email ↗</small>
         </a>
+      </div>
+
+      <!-- QUICK LAUNCH: 5 LIVE DEMOS -->
+      <div class="quickstart reveal" aria-label="Quick launch live demos">
+        <span class="quickstart-label">● Live Demos (5):</span>
+        <a class="quicklink" href="https://ai-code-review-platform-fawn.vercel.app/" target="_blank" rel="noopener noreferrer">CodeSight AI ↗</a>
+        <a class="quicklink" href="https://docpulse-msoo.onrender.com/" target="_blank" rel="noopener noreferrer">DocPulse RAG ↗</a>
+        <a class="quicklink" href="https://sighttrack.onrender.com/" target="_blank" rel="noopener noreferrer">SightTrack CV ↗</a>
+        <a class="quicklink" href="https://tokengate-tn85.onrender.com/" target="_blank" rel="noopener noreferrer">TokenGate LLM ↗</a>
+        <a class="quicklink" href="./edgelens.html" target="_blank" rel="noopener noreferrer">EdgeLens Browser AI ↗</a>
       </div>
     </div>
 
@@ -1410,11 +1450,14 @@
           <p>Independent full-stack, backend API, and AI-powered applications built around clean architecture, caching, security, and practical workflows.</p>
         </div>
 
-        <div class="filters reveal" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" aria-pressed="true">All projects (21)</button>
-          <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (18)</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (13)</button>
-          <button type="button" data-filter="live" aria-pressed="false">Live demo (5)</button>
+        <div class="filterbar reveal">
+          <div class="filters" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" aria-pressed="true">All projects (21)</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML (18)</button>
+            <button type="button" data-filter="backend" aria-pressed="false">Backend APIs (13)</button>
+            <button type="button" data-filter="live" aria-pressed="false">Live demo (5)</button>
+          </div>
+          <input class="searchinput" id="projectSearch" type="search" placeholder="Search projects, stack, metrics..." aria-label="Search projects">
         </div>
 
         <div class="projects">
@@ -1526,7 +1569,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">sentence-transformers</span>
                 <span class="tag">BM25 / RRF</span>
@@ -1646,7 +1688,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">scikit-learn</span>
                 <span class="tag">Redis Streams</span>
@@ -1706,7 +1747,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">SciPy</span>
                 <span class="tag">scikit-learn</span>
@@ -1722,29 +1762,8 @@
           <!-- Featured 6: SightTrack -->
           <article class="project featured reveal" data-cat="ai live">
             <div class="projectvisual">
-              <div class="diagram alt">
-                <span class="diagram-label">SightTrack / Computer Vision Pipeline</span>
-                <svg viewBox="0 0 420 160" role="img" aria-label="SightTrack workflow: Video or live feed to ByteTrack multi-object tracking to Heatmap and counting">
-                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
-                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <path d="M122 80H158" stroke-dasharray="5 4"/>
-                    <path d="M150 74l8 6-8 6"/>
-                    <path d="M264 80H300" stroke-dasharray="5 4"/>
-                    <path d="M292 74l8 6-8 6"/>
-                  </g>
-                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="66" y="76">Video / Feed</text>
-                    <text x="211" y="76">ByteTrack</text>
-                    <text x="355" y="76">Heatmap</text>
-                  </g>
-                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
-                    <text x="66" y="94">DETECT</text>
-                    <text x="211" y="94">ASSOCIATE</text>
-                    <text x="355" y="94">COUNT + ZONES</text>
-                  </g>
-                </svg>
+              <div class="diagram alt demo-img">
+                <img src="./assets/demos/sighttrack.gif" alt="SightTrack live object tracking and Gaussian Turbo heatmap demo" loading="lazy">
               </div>
             </div>
 
@@ -1766,7 +1785,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">OpenCV</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">WebSockets</span>
@@ -1783,29 +1801,8 @@
           <!-- Featured 7: VectorDB-Lite -->
           <article class="project featured reveal" data-cat="ai backend">
             <div class="projectvisual">
-              <div class="diagram">
-                <span class="diagram-label">VectorDB-Lite / HNSW + SQ8 Flow</span>
-                <svg viewBox="0 0 420 160" role="img" aria-label="VectorDB-Lite workflow: Embeddings to HNSW plus SQ8 graph to Recall QPS search">
-                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
-                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <path d="M122 80H158" stroke-dasharray="5 4"/>
-                    <path d="M150 74l8 6-8 6"/>
-                    <path d="M264 80H300" stroke-dasharray="5 4"/>
-                    <path d="M292 74l8 6-8 6"/>
-                  </g>
-                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="66" y="76">Vectors</text>
-                    <text x="211" y="76">HNSW + SQ8</text>
-                    <text x="355" y="76">ANN Search</text>
-                  </g>
-                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
-                    <text x="66" y="94">QUANTIZE INT8</text>
-                    <text x="211" y="94">LAYER GRAPH</text>
-                    <text x="355" y="94">RECALL@10</text>
-                  </g>
-                </svg>
+              <div class="diagram demo-img">
+                <img src="./assets/demos/vectordb-lite.gif" alt="VectorDB-Lite HNSW Recall@10 vs QPS benchmark dashboard demo" loading="lazy">
               </div>
             </div>
 
@@ -1827,7 +1824,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">NumPy</span>
                 <span class="tag">HNSW</span>
                 <span class="tag">SQ8 int8</span>
@@ -1843,29 +1839,8 @@
           <!-- Featured 8: TokenGate -->
           <article class="project featured reveal" data-cat="ai backend live">
             <div class="projectvisual">
-              <div class="diagram alt">
-                <span class="diagram-label">TokenGate / LLM Proxy Flow</span>
-                <svg viewBox="0 0 420 160" role="img" aria-label="TokenGate workflow: Guardrail inspect to Semantic cache to Multi-provider failover">
-                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
-                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <path d="M122 80H158" stroke-dasharray="5 4"/>
-                    <path d="M150 74l8 6-8 6"/>
-                    <path d="M264 80H300" stroke-dasharray="5 4"/>
-                    <path d="M292 74l8 6-8 6"/>
-                  </g>
-                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="66" y="76">Guardrails</text>
-                    <text x="211" y="76">Cosine Cache</text>
-                    <text x="355" y="76">LLM Router</text>
-                  </g>
-                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
-                    <text x="66" y="94">BLOCK + PII</text>
-                    <text x="211" y="94">SIM >= 0.84</text>
-                    <text x="355" y="94">429 FAILOVER</text>
-                  </g>
-                </svg>
+              <div class="diagram alt demo-img">
+                <img src="./assets/demos/tokengate.gif" alt="TokenGate semantic caching and 429 failover gateway demo" loading="lazy">
               </div>
             </div>
 
@@ -1887,7 +1862,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">Semantic Cache</span>
                 <span class="tag">Guardrails</span>
@@ -1904,29 +1878,8 @@
           <!-- Featured 9: EvalLoop -->
           <article class="project featured reveal" data-cat="ai backend">
             <div class="projectvisual">
-              <div class="diagram">
-                <span class="diagram-label">EvalLoop / Agentic Fix Loop</span>
-                <svg viewBox="0 0 420 160" role="img" aria-label="EvalLoop workflow: Plan and search to Patch and pytest to HITL approve">
-                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
-                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <path d="M122 80H158" stroke-dasharray="5 4"/>
-                    <path d="M150 74l8 6-8 6"/>
-                    <path d="M264 80H300" stroke-dasharray="5 4"/>
-                    <path d="M292 74l8 6-8 6"/>
-                  </g>
-                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="66" y="76">Plan + Search</text>
-                    <text x="211" y="76">Patch + Test</text>
-                    <text x="355" y="76">HITL Gate</text>
-                  </g>
-                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
-                    <text x="66" y="94">REPRODUCE</text>
-                    <text x="211" y="94">SANDBOX PYTEST</text>
-                    <text x="355" y="94">DIFF APPROVE</text>
-                  </g>
-                </svg>
+              <div class="diagram demo-img">
+                <img src="./assets/demos/evalloop.gif" alt="EvalLoop multi-agent debugging and HITL trace replay demo" loading="lazy">
               </div>
             </div>
 
@@ -1948,7 +1901,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">Agentic AI</span>
                 <span class="tag">pytest</span>
@@ -1964,29 +1916,8 @@
           <!-- Featured 10: PulseBench -->
           <article class="project featured reveal" data-cat="ai backend">
             <div class="projectvisual">
-              <div class="diagram alt">
-                <span class="diagram-label">PulseBench / Voice Latency Pipeline</span>
-                <svg viewBox="0 0 420 160" role="img" aria-label="PulseBench workflow: Energy VAD to WS Stream and Barge-In to Rubric Score">
-                  <g fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5">
-                    <rect x="10" y="48" width="112" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="158" y="48" width="106" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <rect x="300" y="48" width="110" height="64" rx="12" fill="var(--diagram-node)"/>
-                    <path d="M122 80H158" stroke-dasharray="5 4"/>
-                    <path d="M150 74l8 6-8 6"/>
-                    <path d="M264 80H300" stroke-dasharray="5 4"/>
-                    <path d="M292 74l8 6-8 6"/>
-                  </g>
-                  <g fill="var(--diagram-text)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="66" y="76">Mic + VAD</text>
-                    <text x="211" y="76">WS Stream</text>
-                    <text x="355" y="76">Scorecard</text>
-                  </g>
-                  <g fill="var(--diagram-sub)" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
-                    <text x="66" y="94">PCM16 ENERGY</text>
-                    <text x="211" y="94">BARGE-IN</text>
-                    <text x="355" y="94">WATERFALL</text>
-                  </g>
-                </svg>
+              <div class="diagram alt demo-img">
+                <img src="./assets/demos/pulsebench.gif" alt="PulseBench real-time voice mock interviewer latency waterfall demo" loading="lazy">
               </div>
             </div>
 
@@ -2008,7 +1939,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">WebSockets</span>
                 <span class="tag">Voice VAD</span>
@@ -2185,7 +2115,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">GraphRAG</span>
                 <span class="tag">Knowledge Graph</span>
                 <span class="tag">FastAPI</span>
@@ -2244,7 +2173,6 @@
               </details>
               <div class="tags">
                 <span class="tag">Python</span>
-              <span class="tag">Rust</span>
                 <span class="tag">Raft Consensus</span>
                 <span class="tag">Consistent Hashing</span>
                 <span class="tag">FastAPI</span>
@@ -2659,33 +2587,73 @@
       </div>
     </section>
 
-    <!-- 02 / ABOUT & EDUCATION -->
+    <!-- 02 / ENGINEERING NOTES -->
+    <section class="section" id="notes">
+      <div class="wrap">
+        <div class="sectionhead reveal">
+          <div>
+            <div class="section-index">02 / Engineering Notes</div>
+            <h2>Short case studies.</h2>
+          </div>
+          <p>Concise breakdowns of the hardest performance, reliability, and debugging trade-offs across my builds.</p>
+        </div>
+
+        <div class="notesgrid">
+          <article class="note reveal">
+            <span class="eyebrow">Vector Systems · VectorDB-Lite</span>
+            <h3>Cutting Vector Memory 4x with SQ8 Quantization</h3>
+            <p>
+              Pure-Python per-node <code>np.dot</code> calls initially stalled HNSW construction at 158s. Switching to vectorized batch distance lookups dropped build time nearly 4x, while symmetric per-dimension <code>int8</code> scalar quantization compressed vectors from 250 KB to 62.5 KB with minimal recall loss.
+            </p>
+            <div class="metric">99.0% Recall@10 (ef=48) · 4x smaller</div>
+          </article>
+
+          <article class="note reveal">
+            <span class="eyebrow">LLMOps · TokenGate</span>
+            <h3>87.8% Cache Hits &amp; Zero-Downtime 429 Failover</h3>
+            <p>
+              By hashing word and character n-grams into normalized 256-dim vectors with a 0.84 cosine threshold, paraphrased prompts hit the semantic cache in ~1.3 ms before touching an upstream LLM. Paired with injection guardrails and automatic Groq → Gemini failover during simulated 429 bursts.
+            </p>
+            <div class="metric">87.6% cost saved · 10/10 injections blocked</div>
+          </article>
+
+          <article class="note reveal">
+            <span class="eyebrow">Agentic AI · EvalLoop</span>
+            <h3>Catching Infinite Loops in Sandboxed Patch Verification</h3>
+            <p>
+              Running real <code>pytest</code> subprocesses on buggy code exposed an infinite loop in binary search bounds (<code>lo = mid</code>). Enforcing hard 3-second timeouts and feeding failure output back to the patcher lifted solve rate from 60.0% single-shot to 100.0% behind a human approval gate.
+            </p>
+            <div class="metric">60% → 100% solve rate · 1.4 avg iters</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / ABOUT & EDUCATION -->
     <section class="section" id="about">
       <div class="wrap">
         <div class="sectionhead reveal">
           <div>
-            <div class="section-index">02 / About &amp; Education</div>
+            <div class="section-index">03 / Experience &amp; Education</div>
             <h2>Always learning. Always building.</h2>
           </div>
-          <p>Focused on how software and AI work end to end — from data pipelines and caching layers to clean, responsive interfaces.</p>
+          <p>Combining AI/ML engineering with KPI-driven operations, requirements analysis, and end-to-end execution.</p>
         </div>
 
         <div class="aboutgrid">
           <div class="block reveal">
-            <div class="eyebrow">Who I am</div>
-            <h3>AI/ML meets full-stack engineering.</h3>
+            <div class="eyebrow">Experience</div>
+            <h3>Sales Team Lead · SkillDunia (EdTech)</h3>
+            <p class="eyebrow" style="color:var(--blue);margin-top:-6px;">Jul 2026 – Oct 2026 · Promoted within first month</p>
             <p>
-              I'm an aspiring AI/ML engineer and BTech student at Teegala Krishna Reddy Engineering College (TKREC) in Hyderabad, India. I enjoy shipping practical full-stack platforms and backend APIs alongside Generative AI workflows powered by Groq and Gemini.
-            </p>
-            <p>
-              Across my independent builds I practice Clean Architecture, containerization with Docker, Redis caching, SQL data modeling, automated API testing, and responsive TypeScript UI engineering.
+              Tracked daily and weekly KPIs — lead conversion, call activity, and revenue — using Excel and CRM workflows. Distributed leads, monitored the sales funnel to identify conversion gaps, handled priority customer consultations, and coordinated daily team execution.
             </p>
 
             <div class="focusgrid">
               <div class="focusitem">
                 <span class="symbol">{ }</span>
                 <strong>AI &amp; LLM Systems</strong>
-                <span>Groq, Gemini &amp; agentic flows</span>
+                <span>RAG, HNSW, Agents &amp; LoRA</span>
               </div>
               <div class="focusitem">
                 <span class="symbol">&lt;/&gt;</span>
@@ -2694,13 +2662,13 @@
               </div>
               <div class="focusitem">
                 <span class="symbol">▣</span>
-                <strong>Backend &amp; APIs</strong>
-                <span>Node, Express, SQL &amp; Redis</span>
+                <strong>Data &amp; Analysis</strong>
+                <span>SQL, Excel, Power BI &amp; BRD</span>
               </div>
               <div class="focusitem">
                 <span class="symbol">✓</span>
-                <strong>Cloud &amp; Quality</strong>
-                <span>Docker, CI/CD &amp; testing</span>
+                <strong>IT &amp; Cloud</strong>
+                <span>Linux, Docker, AD DS &amp; CI/CD</span>
               </div>
             </div>
           </div>
@@ -2711,33 +2679,37 @@
 
             <div class="timeline">
               <div class="timelineitem">
-                <span class="eyebrow">2022 – 2026 · Hyderabad</span>
+                <span class="eyebrow">Aug 2022 – May 2026 · Hyderabad</span>
                 <strong>Teegala Krishna Reddy Engineering College</strong>
-                <span>Bachelor of Technology (BTech) · TKREC</span>
-                <span style="margin-top:4px;font-size:12px;">Coursework skills: Python, C, Java, Machine Learning &amp; Communication</span>
+                <span>B.Tech, Artificial Intelligence and Machine Learning</span>
               </div>
               <div class="timelineitem">
-                <span class="eyebrow">1st – 10th Grade</span>
+                <span class="eyebrow">Aug 2020 – May 2022 · Hyderabad</span>
+                <strong>Trividyaa Junior College</strong>
+                <span>Intermediate, MPC</span>
+              </div>
+              <div class="timelineitem">
+                <span class="eyebrow">Aug 2007 – May 2020 · Hyderabad</span>
                 <strong>Sherwood Public School</strong>
-                <span>School Education</span>
+                <span>High School</span>
               </div>
             </div>
 
             <div class="callout">
               <strong>↗ Open to work:</strong>
-              Actively applying for Software Engineer, AI/ML Engineer, Analyst &amp; Research Assistant roles — full-time, internship or contract (on-site, hybrid or remote).
+              Seeking entry-level AI/ML Engineer, Software Engineer, Data Analyst, Business Analyst, or IT Support / System Administration roles.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 / TECHNICAL TOOLKIT -->
+    <!-- 04 / TECHNICAL TOOLKIT -->
     <section class="section" id="skills">
       <div class="wrap">
         <div class="sectionhead reveal">
           <div>
-            <div class="section-index">03 / Technical Toolkit</div>
+            <div class="section-index">04 / Technical Toolkit</div>
             <h2>My engineering stack.</h2>
           </div>
           <p>Technologies applied across coursework, Forage simulations, and full-stack GitHub projects.</p>
@@ -2852,12 +2824,12 @@
       </div>
     </section>
 
-    <!-- 04 / CREDENTIALS & SIMULATIONS -->
+    <!-- 05 / CREDENTIALS & SIMULATIONS -->
     <section class="section" id="experience">
       <div class="wrap">
         <div class="sectionhead reveal">
           <div>
-            <div class="section-index">04 / Certifications &amp; Simulations</div>
+            <div class="section-index">05 / Certifications &amp; Simulations</div>
             <h2>Learning through practice.</h2>
           </div>
           <p>Verified industry job simulations and hands-on credential programs in analytics and Generative AI.</p>
@@ -2904,29 +2876,45 @@
         </div>
 
         <div class="career-note reveal">
-          <span><strong>Also focused on:</strong> Generative AI, Full Stack Development, and Azure &amp; AWS Cloud foundations.</span>
-          <a class="textlink" href="https://www.linkedin.com/in/daryangoud/" target="_blank" rel="noopener noreferrer">Full profile on LinkedIn ↗</a>
+          <span><strong>Additional Certifications:</strong> ServiceNow University (Micro-Certification) · IBM SkillsBuild (Git &amp; GitHub) · TechnoHacks (Data Structures).</span>
+          <a class="textlink" href="./resume.html" target="_blank" rel="noopener noreferrer">Full resume ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 05 / CONTACT -->
+    <!-- 06 / CONTACT -->
     <section class="section" id="contact" style="border-top:0;padding-top:20px;">
       <div class="wrap">
         <div class="contact reveal">
           <div>
-            <div class="section-index">05 / Contact</div>
+            <div class="section-index">06 / Contact</div>
             <h2>Let's build something intelligent.</h2>
             <p>
-              Open to Software Engineer, AI/ML Engineer, Analyst, and Research Assistant opportunities — as well as technical collaborations. Reach out by email, connect on LinkedIn, or explore my code on GitHub.
+              Open to Software Engineer, AI/ML Engineer, Data Analyst, Business Analyst, and IT Support opportunities. Send a quick message below or copy my email directly.
             </p>
+            <form class="contactform" id="contactForm">
+              <input type="text" id="cfName" placeholder="Your name" required>
+              <input type="email" id="cfEmail" placeholder="Your email" required>
+              <textarea id="cfMsg" placeholder="Tell me about the role or project..." required></textarea>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn primary" type="submit">Send via Email ↗</button>
+                <button class="copybtn" type="button" id="copyEmailBtn" data-email="aryangoud2509@gmail.com">Copy email</button>
+              </div>
+            </form>
           </div>
 
           <div class="contactlinks">
-            <a class="contactlink" href="mailto:aarryangoud@gmail.com">
+            <a class="contactlink" href="mailto:aryangoud2509@gmail.com">
               <div>
                 Email
-                <small>aarryangoud@gmail.com</small>
+                <small>aryangoud2509@gmail.com</small>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contactlink" href="./resume.html" target="_blank" rel="noopener noreferrer">
+              <div>
+                Resume
+                <small>View or save PDF</small>
               </div>
               <span class="arrow" aria-hidden="true">↗</span>
             </a>
@@ -3199,20 +3187,62 @@
         }
       });
 
-      // 5. Project filters
+      // 5. Project filters + live search
       const filterBtns = [...document.querySelectorAll('.filters button[data-filter]')];
       const projectCards = [...document.querySelectorAll('.project[data-cat]')];
+      const searchInput = document.getElementById('projectSearch');
+      let activeFilter = 'all';
+
+      const applyProjectFilter = () => {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        projectCards.forEach((card) => {
+          const cats = card.dataset.cat.split(/\s+/);
+          const catOk = activeFilter === 'all' || cats.includes(activeFilter);
+          const textOk = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !(catOk && textOk);
+        });
+      };
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.dataset.filter;
+          activeFilter = btn.dataset.filter;
           filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          projectCards.forEach((card) => {
-            const cats = card.dataset.cat.split(/\s+/);
-            card.hidden = filter !== 'all' && !cats.includes(filter);
-          });
+          applyProjectFilter();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyProjectFilter);
+      }
+
+      // 5b. Copy email button
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.textContent = 'Copied ✓';
+          } catch (_) {
+            copyBtn.textContent = email;
+          }
+          setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2200);
+        });
+      }
+
+      // 5c. Direct message mailto composer
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('cfName').value.trim();
+          const email = document.getElementById('cfEmail').value.trim();
+          const msg = document.getElementById('cfMsg').value.trim();
+          const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+          window.location.href = `mailto:aryangoud2509@gmail.com?subject=${subject}&body=${body}`;
+        });
+      }
 
       // 6. Scroll reveal
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
