@@ -82,6 +82,21 @@ sudo ufw status verbose</pre>
         <li><code>04_ufw_status.png</code> — Ubuntu terminal showing <code>sudo ufw status verbose</code> active with SSH allowed.</li>
       </ul>
     </div>
+
+    <div class="card">
+      <h2 class="mono">05 / Captured Real Evidence (Ubuntu 26.04 LTS · WSL2)</h2>
+      <pre class="mono">=== HOST ===
+Linux HP 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04 LTS"
+
+=== LEAST-PRIVILEGE PERMISSION LAB ===
+drwxr-x--- 750 aryan:aryan /tmp/lab-reports
+-rw-r----- 640 aryan:aryan /tmp/lab-reports/kpi_summary.csv
+
+=== SSH &amp; UFW BINARIES ===
+ssh: /usr/bin/ssh
+ufw: not installed (install via: sudo apt install ufw on dedicated VM)</pre>
+    </div>
   </div>
 </body>
 </html>
