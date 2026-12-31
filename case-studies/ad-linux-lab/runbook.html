@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Windows Server AD DS + Ubuntu Linux Lab Runbook — Aryan Goud</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #000; color: #fafafa; font: 14.5px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .wrap { width: min(1000px, calc(100% - 36px)); margin: 0 auto; padding: 24px 0 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 16px; margin-bottom: 20px; }
+    a { color: #2ef2c8; text-decoration: none; }
+    .card { background: #0a0a0c; border: 1px solid #27272a; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #2ef2c8; margin: 0 0 10px; }
+    pre { background: #121216; border: 1px solid #27272a; border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 12.2px; }
+    ul { margin: 6px 0 0 18px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; border: 1px solid #fbbf2466; color: #fbbf24; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 style="margin:0;font-size:20px;">Windows Server AD DS + Ubuntu Linux Lab Runbook <span class="badge mono">READY TO EXECUTE</span></h1>
+        <div style="font-size:12.5px;color:#a1a1aa;">Reproducible scripts for domain services, DHCP, GPO, SSH, UFW, and evidence screenshots</div>
+      </div>
+      <a href="../../index.html" class="mono">← Back to Portfolio</a>
+    </header>
+
+    <div class="card">
+      <h2 class="mono">01 / Lab Topology (Host-Only / Internal Switch)</h2>
+      <ul>
+        <li><b>DC01 (Windows Server 2022):</b> <code>192.168.50.10/24</code> — AD DS (`lab.local`), DNS, DHCP (`192.168.50.100–150`).</li>
+        <li><b>WIN10-CLIENT:</b> DHCP client joined to <code>lab.local</code> for Group Policy &amp; login verification.</li>
+        <li><b>UBU01 (Ubuntu Server 22.04):</b> <code>192.168.50.20/24</code> — OpenSSH key-only auth, UFW firewall, least-privilege group permissions.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="mono">02 / Windows Server AD DS + DHCP Provisioning (`setup_ad_ds.ps1`)</h2>
+      <pre class="mono"># Install AD DS, DNS, and DHCP roles
+Install-WindowsFeature AD-Domain-Services, DNS, DHCP -IncludeManagementTools
+
+# Promote to forest root DC (lab.local)
+Install-ADDSForest -DomainName "lab.local" -InstallDns:$true -Force:$true
+
+# After reboot: create OUs, security groups, and DHCP scope
+New-ADOrganizationalUnit -Name "IT-Lab-Users" -Path "DC=lab,DC=local"
+New-ADGroup -Name "Helpdesk-Tier1" -GroupScope Global -Path "OU=IT-Lab-Users,DC=lab,DC=local"
+Add-DhcpServerv4Scope -Name "LabClients" -StartRange 192.168.50.100 -EndRange 192.168.50.150 -SubnetMask 255.255.255.0
+Set-DhcpServerv4OptionValue -DnsServer 192.168.50.10 -DnsDomain "lab.local"</pre>
+    </div>
+
+    <div class="card">
+      <h2 class="mono">03 / Ubuntu SSH + UFW Hardening (`setup_linux_ufw.sh`)</h2>
+      <pre class="mono">#!/usr/bin/env bash
+set -euo pipefail
+sudo useradd -m -s /bin/bash opsadmin
+sudo groupadd -f app-readers
+sudo usermod -aG app-readers opsadmin
+
+# Strict directory permissions
+sudo mkdir -p /srv/lab-reports
+sudo chown root:app-readers /srv/lab-reports
+sudo chmod 750 /srv/lab-reports
+
+# UFW firewall baseline
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw --force enable
+sudo ufw status verbose</pre>
+    </div>
+
+    <div class="card">
+      <h2 class="mono">04 / Screenshot Evidence Checklist</h2>
+      <ul>
+        <li><code>01_ad_users_groups.png</code> — Active Directory Users &amp; Computers showing <code>IT-Lab-Users</code> OU and <code>Helpdesk-Tier1</code> group.</li>
+        <li><code>02_dhcp_lease.png</code> — <code>ipconfig /all</code> on WIN10-CLIENT confirming lease from <code>192.168.50.10</code>.</li>
+        <li><code>03_gpo_result.png</code> — <code>gpresult /r</code> confirming password/lockout policy applied.</li>
+        <li><code>04_ufw_status.png</code> — Ubuntu terminal showing <code>sudo ufw status verbose</code> active with SSH allowed.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

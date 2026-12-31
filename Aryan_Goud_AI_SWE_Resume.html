@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aryan Goud — AI/ML &amp; Software Engineer Resume</title>
+  <style>
+    @page { size: letter; margin: 0.34in 0.4in; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 8.1in; padding: 0.2in 0.28in; font: 9pt/1.3 "Segoe UI", Arial, sans-serif; color: #111827; background: #fff; }
+    @media print { body { padding: 0; max-width: none; } .noprint { display: none; } }
+    h1 { margin: 0; font-size: 19pt; letter-spacing: -.02em; color: #000; text-align: center; }
+    .contact { text-align: center; margin: 2px 0 7px; font-size: 8.4pt; color: #374151; }
+    .contact a { color: #0f766e; text-decoration: none; }
+    h2 { margin: 8px 0 3px; font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1.2px solid #111827; padding-bottom: 1.5px; color: #000; }
+    p { margin: 2px 0; font-size: 8.6pt; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 3px; }
+    .title { font-weight: 700; font-size: 8.8pt; color: #000; }
+    .meta { font-size: 8.2pt; color: #4b5563; white-space: nowrap; }
+    .sub { font-style: italic; font-size: 8.2pt; color: #374151; }
+    ul { margin: 1.5px 0 3px 15px; padding: 0; }
+    li { margin-bottom: 1.2px; font-size: 8.5pt; }
+    .skill { margin: 1.5px 0; font-size: 8.5pt; }
+    a { color: #0f766e; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>Aryan Goud</h1>
+  <div class="contact">
+    Hyderabad, Telangana, India<!--PHONE_SLOT--> | <a href="mailto:aryangoud2509@gmail.com">aryangoud2509@gmail.com</a> |
+    <a href="https://aryxn1504.github.io/">aryxn1504.github.io</a> |
+    <a href="https://github.com/aryxn1504">github.com/aryxn1504</a> |
+    <a href="https://www.linkedin.com/in/daryangoud/">linkedin.com/in/DAryanGoud</a>
+  </div>
+
+  <h2>Summary</h2>
+  <p>B.Tech graduate in Artificial Intelligence &amp; Machine Learning (2026) building production-style RAG pipelines, LLM gateways, computer vision trackers, vector engines, and full-stack web systems in Python, Rust, TypeScript, FastAPI, Next.js, PostgreSQL, Redis, and Docker. Seeking entry-level AI/ML Engineer or Software Engineer roles.</p>
+
+  <h2>Education</h2>
+  <div class="row">
+    <span class="title">Teegala Krishna Reddy Engineering College (TKREC) — B.Tech, Artificial Intelligence &amp; Machine Learning</span>
+    <span class="meta">Aug 2022 – May 2026 · Hyderabad</span>
+  </div>
+  <div class="row">
+    <span class="title">Trividyaa Junior College — Intermediate, MPC</span>
+    <span class="meta">Aug 2020 – May 2022 · Hyderabad</span>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skill"><b>Languages:</b> Python, Rust, TypeScript, JavaScript, SQL, C++, C, Java</div>
+  <div class="skill"><b>AI / ML &amp; GenAI:</b> PyTorch, scikit-learn, SciPy, OpenCV, RAG (BM25, RRF), HNSW, LoRA/QLoRA, GraphRAG, MLOps, Groq, Gemini</div>
+  <div class="skill"><b>Backend &amp; Frontend:</b> FastAPI, Node.js, Express.js, Next.js 14, React 19, WebSockets, REST APIs, BullMQ, HMAC Webhooks</div>
+  <div class="skill"><b>Data &amp; Cloud:</b> PostgreSQL, MySQL, TimescaleDB, MongoDB, Redis / Redis Streams, Docker, GitHub Actions CI, pytest, Jest</div>
+
+  <h2>Experience</h2>
+  <div class="row">
+    <span class="title">Sales Team Lead | SkillDunia (EdTech)</span>
+    <span class="meta">Jul 2026 – Oct 2026</span>
+  </div>
+  <ul>
+    <li>Promoted to Sales Team Lead within the first month; coordinated daily team execution, lead distribution, and priority consultations.</li>
+    <li>Tracked daily/weekly KPIs (lead conversion, call activity, revenue) using Excel and CRM workflows to identify funnel conversion gaps.</li>
+  </ul>
+
+  <h2>Selected Engineering Projects</h2>
+
+  <div class="row">
+    <span class="title">DocPulse — Citation-Grounded Hybrid RAG Engine (<a href="https://docpulse-msoo.onrender.com/">Live</a> · <a href="https://github.com/aryxn1504/docpulse">GitHub</a>)</span>
+    <span class="sub">Python, FastAPI, sentence-transformers, BM25 / RRF, Docker</span>
+  </div>
+  <ul>
+    <li>Built a heading-aware RAG engine fusing BM25Okapi, dense embeddings (<code>all-MiniLM-L6-v2</code> / offline TF-IDF+SVD), Reciprocal Rank Fusion, and reranking with sentence-level citation checks; achieved <b>100.0% Doc R@1 / 95.0% Sec R@1 / 1.000 MRR</b> on 20 paraphrased queries (7/7 pytest).</li>
+  </ul>
+
+  <div class="row">
+    <span class="title">TokenGate — LLM Gateway with Semantic Caching &amp; Failover (<a href="https://tokengate-tn85.onrender.com/">Live</a> · <a href="https://github.com/aryxn1504/tokengate">GitHub</a>)</span>
+    <span class="sub">Python, FastAPI, Guardrails, LLMOps, Docker</span>
+  </div>
+  <ul>
+    <li>Engineered an OpenAI-compatible <code>/v1/chat/completions</code> proxy with 256-dim cosine semantic caching, prompt-injection/PII guardrails, RPM/token budgets, and automatic 429 failover (Groq → Gemini); hit <b>87.8% cache hit rate, 87.6% cost saved, 100% failover, and 10/10 injections blocked</b>.</li>
+  </ul>
+
+  <div class="row">
+    <span class="title">VectorDB-Lite — From-Scratch HNSW Vector Search &amp; SQ8 Quantizer (<a href="https://github.com/aryxn1504/vectordb-lite">GitHub</a>)</span>
+    <span class="sub">Python, NumPy, HNSW, SQ8 int8, FastAPI, pytest</span>
+  </div>
+  <ul>
+    <li>Implemented multi-layer HNSW graphs with diversity pruning, <code>.npz</code> persistence, and symmetric <code>int8</code> scalar quantization; achieved <b>99.0% Recall@10</b> at <code>ef=48</code> (100% at <code>ef=96</code>) and <b>4x vector compression</b> (250 KB → 62.5 KB).</li>
+  </ul>
+
+  <div class="row">
+    <span class="title">TinyBPE — Native Rust cdylib + Python BPE Tokenizer (<a href="https://github.com/aryxn1504/tinybpe">GitHub</a>)</span>
+    <span class="sub">Rust, Python, ctypes FFI, BPE, FastAPI</span>
+  </div>
+  <ul>
+    <li>Built a Byte-Pair Encoding trainer and encoder in compiled Rust (<code>cdylib</code> via <code>ctypes</code>) and Python with lossless UTF-8 round-trip; delivered <b>13.06x speedup</b> (30.59 ms vs. 399.64 ms Python on 28.2 KB / 9,680 tokens) with <b>100% exact token-ID parity</b>.</li>
+  </ul>
+
+  <div class="row">
+    <span class="title">SightTrack — Real-Time Sports &amp; Traffic Vision Tracker (<a href="https://sighttrack.onrender.com/">Live</a> · <a href="https://github.com/aryxn1504/sighttrack">GitHub</a>)</span>
+    <span class="sub">Python, OpenCV, FastAPI, WebSockets, ByteTrack, YOLOv8</span>
+  </div>
+  <ul>
+    <li>Built a two-stage ByteTrack-style tracker with virtual tripwire per-lane counting, calibrated speed zones, Gaussian Turbo heatmaps, and uploaded <code>.mp4</code> OpenCV MOG2 / optional YOLOv8 analysis streamed live over WebSockets (5/5 pytest).</li>
+  </ul>
+
+  <div class="row">
+    <span class="title">CodeSight AI — AI SaaS Code Review Platform (<a href="https://ai-code-review-platform-fawn.vercel.app/">Live</a> · <a href="https://github.com/aryxn1504/ai-code-review-platform">GitHub</a>)</span>
+    <span class="sub">Next.js 14, TypeScript, Express, PostgreSQL, Redis, Docker</span>
+  </div>
+  <ul>
+    <li>Shipped a full-stack AI code review platform with JWT auth, OWASP-informed security scanning, Groq LLaMA 3 workflows, team workspaces, and 5-container Docker Compose; also built <b>PRGuard</b> (100% precision / 0% FPR webhook PR reviewer) and <b>EvalLoop</b> (100% vs. 60% agentic pytest loop).</li>
+  </ul>
+
+  <h2>Virtual Job Simulations &amp; Certifications</h2>
+  <ul>
+    <li><b>Forage:</b> Data Analytics Virtual Job Simulation (Mar 2026) · GenAI-Powered Data Analytics Virtual Job Simulation (Dec 2025)</li>
+    <li><b>Certifications:</b> ServiceNow University – Micro-Certification · IBM SkillsBuild – Git and GitHub · TechnoHacks – Data Structures</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,121 @@
+order_id,order_date,region,category,sales_rep,qty,unit_price,revenue,returned
+ORD-0001,2026-01-04,South (Hyderabad),Cloud Labs,Kabir V.,6,174.63,1047.78,0
+ORD-0002,2026-02-20,East (Kolkata),AI Workshops,Priya S.,7,244.84,1713.88,0
+ORD-0003,2026-03-01,East (Kolkata),EdTech Courses,Meera N.,2,76.68,153.36,0
+ORD-0004,2026-04-22,North (Delhi NCR),AI Workshops,Kabir V.,6,101.56,609.36,0
+ORD-0005,2026-05-21,North (Delhi NCR),Analytics Kits,Meera N.,2,229.78,459.56,0
+ORD-0006,2026-06-05,North (Delhi NCR),AI Workshops,Meera N.,5,55.18,275.9,0
+ORD-0007,2026-01-03,South (Hyderabad),AI Workshops,Kabir V.,7,271.74,1902.18,0
+ORD-0008,2026-02-26,East (Kolkata),AI Workshops,Kabir V.,8,148.54,1188.32,0
+ORD-0009,2026-03-17,South (Hyderabad),EdTech Courses,Kabir V.,1,192.88,192.88,0
+ORD-0010,2026-04-14,South (Hyderabad),AI Workshops,Meera N.,8,84.6,676.8,0
+ORD-0011,2026-05-23,North (Delhi NCR),AI Workshops,Meera N.,5,188.95,944.75,0
+ORD-0012,2026-06-14,South (Hyderabad),Cloud Labs,Kabir V.,4,122.59,490.36,0
+ORD-0013,2026-01-15,East (Kolkata),AI Workshops,Kabir V.,8,138.98,1111.84,0
+ORD-0014,2026-02-25,South (Hyderabad),Analytics Kits,Rohan K.,8,250.99,2007.92,0
+ORD-0015,2026-03-15,North (Delhi NCR),AI Workshops,Priya S.,2,158.61,317.22,0
+ORD-0016,2026-04-14,East (Kolkata),Analytics Kits,Aryan G.,8,284.03,2272.24,0
+ORD-0017,2026-05-07,South (Hyderabad),EdTech Courses,Meera N.,7,85.59,599.13,0
+ORD-0018,2026-06-19,South (Hyderabad),EdTech Courses,Kabir V.,2,201.53,403.06,0
+ORD-0019,2026-01-09,East (Kolkata),Cloud Labs,Kabir V.,6,87.69,526.14,0
+ORD-0020,2026-02-08,North (Delhi NCR),EdTech Courses,Meera N.,8,195.98,1567.84,0
+ORD-0021,2026-03-22,North (Delhi NCR),AI Workshops,Meera N.,3,282.76,848.28,0
+ORD-0022,2026-04-26,South (Hyderabad),EdTech Courses,Meera N.,3,179.01,537.03,0
+ORD-0023,2026-05-03,South (Hyderabad),EdTech Courses,Kabir V.,1,257.45,257.45,0
+ORD-0024,2026-06-16,South (Hyderabad),AI Workshops,Meera N.,6,219.7,1318.2,0
+ORD-0025,2026-01-19,East (Kolkata),Analytics Kits,Meera N.,3,87.47,262.41,0
+ORD-0026,2026-02-20,East (Kolkata),EdTech Courses,Priya S.,4,218.62,874.48,1
+ORD-0027,2026-03-21,South (Hyderabad),AI Workshops,Priya S.,3,60.31,180.93,0
+ORD-0028,2026-04-16,West (Mumbai),Cloud Labs,Priya S.,1,81.28,81.28,0
+ORD-0029,2026-05-13,South (Hyderabad),AI Workshops,Rohan K.,5,155.34,776.7,0
+ORD-0030,2026-06-06,East (Kolkata),Analytics Kits,Meera N.,6,92.67,556.02,0
+ORD-0031,2026-01-06,North (Delhi NCR),EdTech Courses,Priya S.,6,178.83,1072.98,0
+ORD-0032,2026-02-08,North (Delhi NCR),AI Workshops,Kabir V.,1,287.42,287.42,0
+ORD-0033,2026-03-26,West (Mumbai),Analytics Kits,Kabir V.,3,289.3,867.9,0
+ORD-0034,2026-04-22,West (Mumbai),Analytics Kits,Kabir V.,4,76.42,305.68,0
+ORD-0035,2026-05-09,East (Kolkata),Cloud Labs,Aryan G.,3,74.36,223.08,0
+ORD-0036,2026-06-22,West (Mumbai),EdTech Courses,Kabir V.,1,238.78,238.78,0
+ORD-0037,2026-01-11,North (Delhi NCR),Cloud Labs,Rohan K.,5,196.03,980.15,1
+ORD-0038,2026-02-09,North (Delhi NCR),AI Workshops,Aryan G.,2,52.47,104.94,0
+ORD-0039,2026-03-02,South (Hyderabad),Analytics Kits,Rohan K.,2,107.81,215.62,0
+ORD-0040,2026-04-25,South (Hyderabad),AI Workshops,Rohan K.,8,200.81,1606.48,0
+ORD-0041,2026-05-20,South (Hyderabad),Analytics Kits,Kabir V.,4,197.51,790.04,0
+ORD-0042,2026-06-22,North (Delhi NCR),EdTech Courses,Meera N.,5,146.26,731.3,0
+ORD-0043,2026-01-01,South (Hyderabad),Analytics Kits,Meera N.,5,222.83,1114.15,0
+ORD-0044,2026-02-11,South (Hyderabad),EdTech Courses,Priya S.,1,184.54,184.54,0
+ORD-0045,2026-03-20,North (Delhi NCR),Analytics Kits,Aryan G.,2,78.57,157.14,0
+ORD-0046,2026-04-14,West (Mumbai),AI Workshops,Priya S.,3,137.99,413.97,0
+ORD-0047,2026-05-25,East (Kolkata),Analytics Kits,Priya S.,3,94.87,284.61,1
+ORD-0048,2026-06-08,East (Kolkata),Analytics Kits,Rohan K.,1,53.15,53.15,0
+ORD-0049,2026-01-05,North (Delhi NCR),Analytics Kits,Kabir V.,2,258.89,517.78,0
+ORD-0050,2026-02-25,West (Mumbai),AI Workshops,Aryan G.,6,63.06,378.36,0
+ORD-0051,2026-03-08,East (Kolkata),Analytics Kits,Priya S.,3,280.81,842.43,0
+ORD-0052,2026-04-18,North (Delhi NCR),AI Workshops,Meera N.,5,134.92,674.6,0
+ORD-0053,2026-05-18,North (Delhi NCR),Cloud Labs,Priya S.,8,273.26,2186.08,0
+ORD-0054,2026-06-21,North (Delhi NCR),AI Workshops,Aryan G.,7,87.44,612.08,0
+ORD-0055,2026-01-21,North (Delhi NCR),Cloud Labs,Aryan G.,3,70.05,210.15,0
+ORD-0056,2026-02-01,North (Delhi NCR),EdTech Courses,Meera N.,4,261.45,1045.8,0
+ORD-0057,2026-03-13,West (Mumbai),AI Workshops,Rohan K.,3,290.29,870.87,0
+ORD-0058,2026-04-18,West (Mumbai),Cloud Labs,Rohan K.,5,126.6,633.0,0
+ORD-0059,2026-05-10,West (Mumbai),EdTech Courses,Kabir V.,5,138.31,691.55,0
+ORD-0060,2026-06-21,West (Mumbai),EdTech Courses,Priya S.,8,283.8,2270.4,0
+ORD-0061,2026-01-11,South (Hyderabad),Analytics Kits,Aryan G.,3,89.98,269.94,0
+ORD-0062,2026-02-12,West (Mumbai),Cloud Labs,Aryan G.,5,103.05,515.25,0
+ORD-0063,2026-03-11,South (Hyderabad),AI Workshops,Rohan K.,8,75.85,606.8,0
+ORD-0064,2026-04-20,East (Kolkata),EdTech Courses,Kabir V.,5,210.89,1054.45,0
+ORD-0065,2026-05-17,East (Kolkata),Analytics Kits,Aryan G.,4,256.16,1024.64,0
+ORD-0066,2026-06-03,North (Delhi NCR),Cloud Labs,Priya S.,2,251.1,502.2,0
+ORD-0067,2026-01-11,East (Kolkata),AI Workshops,Rohan K.,7,175.57,1228.99,0
+ORD-0068,2026-02-06,North (Delhi NCR),Analytics Kits,Meera N.,4,250.59,1002.36,0
+ORD-0069,2026-03-27,West (Mumbai),AI Workshops,Rohan K.,7,102.22,715.54,0
+ORD-0070,2026-04-11,East (Kolkata),Analytics Kits,Priya S.,2,129.01,258.02,0
+ORD-0071,2026-05-18,South (Hyderabad),Analytics Kits,Rohan K.,5,107.57,537.85,0
+ORD-0072,2026-06-19,North (Delhi NCR),AI Workshops,Rohan K.,8,207.3,1658.4,0
+ORD-0073,2026-01-04,West (Mumbai),AI Workshops,Rohan K.,8,276.14,2209.12,0
+ORD-0074,2026-02-21,West (Mumbai),EdTech Courses,Rohan K.,6,64.01,384.06,0
+ORD-0075,2026-03-18,East (Kolkata),AI Workshops,Meera N.,5,81.65,408.25,0
+ORD-0076,2026-04-11,South (Hyderabad),Analytics Kits,Rohan K.,1,58.37,58.37,0
+ORD-0077,2026-05-01,North (Delhi NCR),EdTech Courses,Kabir V.,4,246.69,986.76,0
+ORD-0078,2026-06-23,South (Hyderabad),Cloud Labs,Rohan K.,4,183.74,734.96,1
+ORD-0079,2026-01-08,North (Delhi NCR),EdTech Courses,Kabir V.,8,100.59,804.72,0
+ORD-0080,2026-02-14,East (Kolkata),EdTech Courses,Priya S.,3,76.01,228.03,0
+ORD-0081,2026-03-18,North (Delhi NCR),Analytics Kits,Rohan K.,4,296.1,1184.4,0
+ORD-0082,2026-04-11,North (Delhi NCR),EdTech Courses,Meera N.,8,112.84,902.72,0
+ORD-0083,2026-05-05,East (Kolkata),Cloud Labs,Rohan K.,1,169.17,169.17,0
+ORD-0084,2026-06-09,East (Kolkata),EdTech Courses,Kabir V.,7,125.02,875.14,0
+ORD-0085,2026-01-22,North (Delhi NCR),AI Workshops,Rohan K.,5,294.26,1471.3,0
+ORD-0086,2026-02-22,West (Mumbai),Analytics Kits,Kabir V.,6,139.02,834.12,1
+ORD-0087,2026-03-17,West (Mumbai),EdTech Courses,Meera N.,7,206.64,1446.48,0
+ORD-0088,2026-04-08,West (Mumbai),Cloud Labs,Rohan K.,4,156.25,625.0,0
+ORD-0089,2026-05-25,North (Delhi NCR),Analytics Kits,Meera N.,8,83.18,665.44,0
+ORD-0090,2026-06-18,West (Mumbai),Cloud Labs,Priya S.,4,87.0,348.0,0
+ORD-0091,2026-01-26,North (Delhi NCR),Analytics Kits,Priya S.,1,249.46,249.46,0
+ORD-0092,2026-02-05,West (Mumbai),AI Workshops,Priya S.,5,289.78,1448.9,0
+ORD-0093,2026-03-06,East (Kolkata),AI Workshops,Kabir V.,1,236.84,236.84,0
+ORD-0094,2026-04-01,South (Hyderabad),AI Workshops,Meera N.,5,104.23,521.15,0
+ORD-0095,2026-05-05,East (Kolkata),EdTech Courses,Aryan G.,6,85.41,512.46,0
+ORD-0096,2026-06-04,North (Delhi NCR),Analytics Kits,Aryan G.,6,195.5,1173.0,0
+ORD-0097,2026-01-06,East (Kolkata),Cloud Labs,Priya S.,4,266.27,1065.08,0
+ORD-0098,2026-02-08,North (Delhi NCR),Cloud Labs,Kabir V.,4,214.41,857.64,0
+ORD-0099,2026-03-28,North (Delhi NCR),Cloud Labs,Rohan K.,7,229.28,1604.96,0
+ORD-0100,2026-04-21,East (Kolkata),EdTech Courses,Priya S.,8,282.78,2262.24,0
+ORD-0101,2026-05-24,West (Mumbai),EdTech Courses,Priya S.,4,77.96,311.84,1
+ORD-0102,2026-06-07,East (Kolkata),EdTech Courses,Kabir V.,7,96.32,674.24,0
+ORD-0103,2026-01-05,South (Hyderabad),AI Workshops,Kabir V.,5,120.78,603.9,0
+ORD-0104,2026-02-15,West (Mumbai),EdTech Courses,Priya S.,5,259.12,1295.6,0
+ORD-0105,2026-03-18,South (Hyderabad),Analytics Kits,Rohan K.,4,291.42,1165.68,0
+ORD-0106,2026-04-22,South (Hyderabad),Analytics Kits,Rohan K.,2,164.25,328.5,0
+ORD-0107,2026-05-02,East (Kolkata),EdTech Courses,Meera N.,2,196.55,393.1,1
+ORD-0108,2026-06-26,West (Mumbai),Analytics Kits,Priya S.,8,202.34,1618.72,0
+ORD-0109,2026-01-01,North (Delhi NCR),EdTech Courses,Aryan G.,2,146.96,293.92,0
+ORD-0110,2026-02-24,North (Delhi NCR),Cloud Labs,Rohan K.,2,237.14,474.28,0
+ORD-0111,2026-03-16,West (Mumbai),AI Workshops,Priya S.,4,129.56,518.24,0
+ORD-0112,2026-04-17,West (Mumbai),AI Workshops,Priya S.,6,153.72,922.32,0
+ORD-0113,2026-05-25,East (Kolkata),EdTech Courses,Meera N.,2,196.09,392.18,0
+ORD-0114,2026-06-07,West (Mumbai),Analytics Kits,Priya S.,7,231.56,1620.92,0
+ORD-0115,2026-01-28,South (Hyderabad),Analytics Kits,Kabir V.,6,115.83,694.98,0
+ORD-0116,2026-02-28,North (Delhi NCR),Cloud Labs,Kabir V.,3,287.3,861.9,0
+ORD-0117,2026-03-03,South (Hyderabad),AI Workshops,Meera N.,3,163.32,489.96,0
+ORD-0118,2026-04-01,West (Mumbai),Analytics Kits,Rohan K.,4,98.16,392.64,0
+ORD-0119,2026-05-03,West (Mumbai),EdTech Courses,Meera N.,5,90.91,454.55,0
+ORD-0120,2026-06-18,East (Kolkata),EdTech Courses,Priya S.,1,137.92,137.92,0

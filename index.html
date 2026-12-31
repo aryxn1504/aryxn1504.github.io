@@ -1276,6 +1276,12 @@
     .note .metric { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: var(--accent); margin-top: auto; padding-top: 8px; }
     .copybtn { border: 1px solid var(--line); background: var(--panel2); color: var(--accent); border-radius: 8px; padding: 6px 11px; font: 600 11.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace; cursor: pointer; transition: border-color .2s, background .2s; }
     .copybtn:hover { border-color: var(--accent); background: var(--panel); }
+    .rolebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .rolebar-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .rolebtn { border: 1px solid var(--line); background: var(--panel2); color: var(--muted); border-radius: 999px; padding: 6px 13px; font: 600 12px/1 inherit; cursor: pointer; transition: all .2s; }
+    .rolebtn:hover { border-color: var(--accent); color: var(--ink); }
+    .rolebtn[aria-pressed="true"] { background: var(--button); color: var(--buttonink); border-color: var(--button); }
+    .showmore-wrap { display: flex; justify-content: center; margin-top: 26px; }
     .contactform { display: grid; gap: 10px; margin-top: 18px; }
     .contactform input, .contactform textarea { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font: 14px/1.4 inherit; }
     .contactform input:focus, .contactform textarea:focus { outline: none; border-color: var(--accent); }
@@ -1436,6 +1442,8 @@
         <a class="quicklink" href="https://sighttrack.onrender.com/" target="_blank" rel="noopener noreferrer">SightTrack CV ↗</a>
         <a class="quicklink" href="https://tokengate-tn85.onrender.com/" target="_blank" rel="noopener noreferrer">TokenGate LLM ↗</a>
         <a class="quicklink" href="./edgelens.html" target="_blank" rel="noopener noreferrer">EdgeLens Browser AI ↗</a>
+        <a class="quicklink" href="./case-studies/sql-sales-analytics/dashboard.html" target="_blank" rel="noopener noreferrer">SQL Sales Dashboard ↗</a>
+        <a class="quicklink" href="./case-studies/ad-linux-lab/runbook.html" target="_blank" rel="noopener noreferrer">AD/Linux Runbook ↗</a>
       </div>
     </div>
 
@@ -1448,6 +1456,17 @@
             <h2>From code to capability.</h2>
           </div>
           <p>Independent full-stack, backend API, and AI-powered applications built around clean architecture, caching, security, and practical workflows.</p>
+        </div>
+
+        <div class="rolebar reveal" role="group" aria-label="Role switcher">
+          <div class="rolebar-pills">
+            <span class="quickstart-label">Hiring for:</span>
+            <button type="button" class="rolebtn" data-role="top6" aria-pressed="true">Top 6 Flagships</button>
+            <button type="button" class="rolebtn" data-role="aiml" aria-pressed="false">AI / ML &amp; GenAI</button>
+            <button type="button" class="rolebtn" data-role="backend" aria-pressed="false">Backend &amp; Systems</button>
+            <button type="button" class="rolebtn" data-role="analyst" aria-pressed="false">Data / BA &amp; IT</button>
+          </div>
+          <a class="quicklink" id="roleResumeLink" href="./Aryan_Goud_AI_SWE_Resume.pdf" target="_blank" rel="noopener noreferrer">1-Page AI/SWE PDF ↗</a>
         </div>
 
         <div class="filterbar reveal">
@@ -2584,6 +2603,10 @@
             </div>
           </article>
         </div>
+
+        <div class="showmore-wrap">
+          <button type="button" class="btn secondary" id="toggleAllProjects">Show all 21 projects ↓</button>
+        </div>
       </div>
     </section>
 
@@ -3187,21 +3210,68 @@
         }
       });
 
-      // 5. Project filters + live search
+      // 5. Top 6 flagship default + role switcher + category filters + live search
       const filterBtns = [...document.querySelectorAll('.filters button[data-filter]')];
+      const roleBtns = [...document.querySelectorAll('.rolebtn[data-role]')];
       const projectCards = [...document.querySelectorAll('.project[data-cat]')];
       const searchInput = document.getElementById('projectSearch');
+      const toggleAllBtn = document.getElementById('toggleAllProjects');
+      const roleResumeLink = document.getElementById('roleResumeLink');
+
+      // Indices (0-based in DOM): CodeSight(0), DocPulse(1), PRGuard(2), LogSentinel(3), DriftWatch(4),
+      // SightTrack(5), VectorDB-Lite(6), TokenGate(7), EvalLoop(8), PulseBench(9), LoRA-SQL(10),
+      // RecEngine(11), GraphPulse(12), ShardMesh(13), TinyBPE(14), DuckLake(15), EdgeLens(16), ProfileAnalyzer(17)
+      const ROLE_SETS = {
+        top6: [0, 1, 5, 6, 7, 14],
+        aiml: [1, 5, 7, 8, 10, 12],
+        backend: [2, 3, 6, 13, 14, 17],
+        analyst: [0, 1, 3, 4, 15, 16]
+      };
+      const ROLE_RESUME = {
+        top6: ['./Aryan_Goud_AI_SWE_Resume.pdf', '1-Page AI/SWE PDF ↗'],
+        aiml: ['./Aryan_Goud_AI_SWE_Resume.pdf', '1-Page AI/SWE PDF ↗'],
+        backend: ['./Aryan_Goud_AI_SWE_Resume.pdf', '1-Page AI/SWE PDF ↗'],
+        analyst: ['./Aryan_Goud_Analyst_IT_Resume.pdf', '1-Page Analyst / IT PDF ↗']
+      };
+
       let activeFilter = 'all';
+      let activeRole = 'top6';
+      let showAll = false;
 
       const applyProjectFilter = () => {
         const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        projectCards.forEach((card) => {
+        const useRoleCap = !showAll && !q && activeFilter === 'all';
+        const allowedSet = new Set(ROLE_SETS[activeRole] || ROLE_SETS.top6);
+
+        projectCards.forEach((card, idx) => {
           const cats = card.dataset.cat.split(/\s+/);
           const catOk = activeFilter === 'all' || cats.includes(activeFilter);
           const textOk = !q || card.textContent.toLowerCase().includes(q);
-          card.hidden = !(catOk && textOk);
+          const roleOk = !useRoleCap || allowedSet.has(idx);
+          card.hidden = !(catOk && textOk && roleOk);
         });
+
+        if (toggleAllBtn) {
+          toggleAllBtn.hidden = Boolean(q || activeFilter !== 'all');
+          toggleAllBtn.textContent = showAll ? 'Show top 6 flagships ↑' : `Show all ${projectCards.length} projects ↓`;
+        }
+        if (roleResumeLink && ROLE_RESUME[activeRole]) {
+          roleResumeLink.href = ROLE_RESUME[activeRole][0];
+          roleResumeLink.textContent = ROLE_RESUME[activeRole][1];
+        }
       };
+
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.dataset.role;
+          activeFilter = 'all';
+          showAll = false;
+          if (searchInput) searchInput.value = '';
+          roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+          applyProjectFilter();
+        });
+      });
 
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3211,9 +3281,18 @@
         });
       });
 
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          showAll = !showAll;
+          applyProjectFilter();
+        });
+      }
+
       if (searchInput) {
         searchInput.addEventListener('input', applyProjectFilter);
       }
+
+      applyProjectFilter();
 
       // 5b. Copy email button
       const copyBtn = document.getElementById('copyEmailBtn');
