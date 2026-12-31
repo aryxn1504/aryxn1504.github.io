@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TraceLens — Distributed Tracing Flamegraph &amp; p99 Diff Viewer</title>
+  <style>
+    :root {
+      --bg: #000000; --panel: #0a0a0c; --panel2: #121216;
+      --ink: #fafafa; --muted: #a1a1aa; --line: #27272a;
+      --accent: #2ef2c8; --blue: #60a5fa; --amber: #fbbf24; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 54px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; background: #07211c; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: -.03em; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 11px; color: var(--muted); }
+    .pill b { color: var(--accent); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 8px; padding: 8px 13px; font: 600 12.5px/1 inherit; cursor: pointer; }
+    .btn.active { background: var(--accent); color: #000; border-color: transparent; }
+    canvas { width: 100%; height: 290px; display: block; border-radius: 10px; border: 1px solid var(--line); background: #060608; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; }
+    .hint { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo mono">TL</div>
+        <div>
+          <h1>TraceLens</h1>
+          <div class="sub">OpenTelemetry-Style Distributed Tracing · Interactive Flamegraph &amp; p99 Release Regression Diff</div>
+        </div>
+      </div>
+      <div class="pills mono">
+        <span class="pill">release: <b id="pRel">v2.0 (regression)</b></span>
+        <span class="pill">total p99: <b id="pTot">-</b></span>
+        <span class="pill">critical path: <b id="pCrit">-</b></span>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 class="mono" style="margin:0;">01 / Interactive Span Flamegraph &amp; Critical Path</h2>
+        <div class="row" style="margin:0;">
+          <button class="btn" id="btnV1" onclick="setRelease('v1')">Release v1.0 (Healthy)</button>
+          <button class="btn active" id="btnV2" onclick="setRelease('v2')">Release v2.0 (p99 Regression)</button>
+        </div>
+      </div>
+      <canvas id="flame" width="1100" height="290"></canvas>
+      <div id="spanInfo" class="hint mono" style="margin-top:9px;">Click any span bar on the flamegraph to inspect duration, service, and share of critical path.</div>
+    </div>
+
+    <div class="card">
+      <h2 class="mono">02 / v1.0 vs. v2.0 Span Regression Diff</h2>
+      <table>
+        <thead><tr><th>Service / Span</th><th>v1.0 p99</th><th>v2.0 p99</th><th>Delta</th><th>Verdict</th></tr></thead>
+        <tbody id="diffRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const TRACES = {
+      v1: [
+        { id: 'gw', label: 'api-gateway /chat', start: 0, dur: 148, depth: 0, color: '#2ef2c8' },
+        { id: 'auth', label: 'auth.verify_jwt', start: 4, dur: 12, depth: 1, color: '#60a5fa' },
+        { id: 'guard', label: 'tokengate.guardrails', start: 18, dur: 8, depth: 1, color: '#60a5fa' },
+        { id: 'rag', label: 'docpulse.hybrid_rag', start: 28, dur: 52, depth: 1, color: '#2ef2c8' },
+        { id: 'bm25', label: 'bm25.search', start: 30, dur: 14, depth: 2, color: '#a78bfa' },
+        { id: 'hnsw', label: 'vectordb.hnsw_ann', start: 30, dur: 24, depth: 2, color: '#a78bfa' },
+        { id: 'llm', label: 'groq.llama3_70b', start: 82, dur: 58, depth: 1, color: '#fbbf24' },
+        { id: 'db', label: 'postgres.audit_log', start: 141, dur: 6, depth: 1, color: '#60a5fa' },
+      ],
+      v2: [
+        { id: 'gw', label: 'api-gateway /chat', start: 0, dur: 312, depth: 0, color: '#2ef2c8' },
+        { id: 'auth', label: 'auth.verify_jwt', start: 4, dur: 13, depth: 1, color: '#60a5fa' },
+        { id: 'guard', label: 'tokengate.guardrails', start: 19, dur: 9, depth: 1, color: '#60a5fa' },
+        { id: 'rag', label: 'docpulse.hybrid_rag', start: 30, dur: 204, depth: 1, color: '#f87171' },
+        { id: 'bm25', label: 'bm25.search', start: 32, dur: 15, depth: 2, color: '#a78bfa' },
+        { id: 'hnsw', label: 'vectordb.hnsw_ann (REGRESSED)', start: 32, dur: 176, depth: 2, color: '#f87171' },
+        { id: 'llm', label: 'groq.llama3_70b', start: 236, dur: 64, depth: 1, color: '#fbbf24' },
+        { id: 'db', label: 'postgres.audit_log', start: 302, dur: 8, depth: 1, color: '#60a5fa' },
+      ],
+    };
+
+    let activeRel = 'v2';
+    let boxes = [];
+
+    function drawFlame(rel) {
+      const spans = TRACES[rel];
+      const total = spans[0].dur;
+      const c = $('flame'), ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#060608'; ctx.fillRect(0, 0, w, h);
+
+      const padX = 24, padTop = 34, rowH = 56, gap = 12;
+      const usableW = w - padX * 2;
+      boxes = [];
+
+      // Time axis ticks
+      ctx.strokeStyle = '#1f1f26'; ctx.fillStyle = '#71717a'; ctx.font = '11px ui-monospace, monospace';
+      for (let i = 0; i <= 4; i++) {
+        const x = padX + (usableW * i) / 4;
+        ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, h - 14); ctx.stroke();
+        ctx.fillText(`${Math.round((total * i) / 4)} ms`, x - 12, 16);
+      }
+
+      spans.forEach((s) => {
+        const x = padX + (s.start / total) * usableW;
+        const bw = Math.max(4, (s.dur / total) * usableW);
+        const y = padTop + s.depth * (rowH + gap);
+        ctx.fillStyle = s.color + '28';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 1.8;
+        ctx.fillRect(x, y, bw, rowH);
+        ctx.strokeRect(x, y, bw, rowH);
+
+        ctx.fillStyle = '#fafafa';
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        const text = `${s.label} (${s.dur} ms)`;
+        if (bw > 120) ctx.fillText(text, x + 8, y + 32);
+        else if (bw > 48) ctx.fillText(`${s.dur}ms`, x + 6, y + 32);
+        boxes.push({ ...s, x, y, w: bw, h: rowH, total });
+      });
+
+      const slowestLeaf = spans.filter((s) => s.depth > 0).sort((a, b) => b.dur - a.dur)[0];
+      $('pRel').textContent = rel === 'v2' ? 'v2.0 (regression)' : 'v1.0 (healthy)';
+      $('pTot').textContent = `${total} ms`;
+      $('pCrit').textContent = slowestLeaf.label;
+    }
+
+    function renderDiff() {
+      const m1 = Object.fromEntries(TRACES.v1.map((s) => [s.id, s]));
+      $('diffRows').innerHTML = TRACES.v2.map((s2) => {
+        const s1 = m1[s2.id];
+        const delta = s2.dur - s1.dur;
+        const pct = ((delta / s1.dur) * 100).toFixed(0);
+        const bad = delta >= 25;
+        return `<tr>
+          <td class="mono">${s1.label}</td>
+          <td class="mono">${s1.dur} ms</td>
+          <td class="mono">${s2.dur} ms</td>
+          <td class="mono" style="color:${bad ? 'var(--red)' : 'var(--accent)'};">${delta >= 0 ? '+' : ''}${delta} ms (${pct}%)</td>
+          <td class="mono" style="color:${bad ? 'var(--red)' : 'var(--accent)'};">${bad ? 'REGRESSION' : 'OK'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function setRelease(rel) {
+      activeRel = rel;
+      $('btnV1').classList.toggle('active', rel === 'v1');
+      $('btnV2').classList.toggle('active', rel === 'v2');
+      drawFlame(rel);
+    }
+
+    $('flame').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (e.target.width / rect.width);
+      const my = (e.clientY - rect.top) * (e.target.height / rect.height);
+      const hit = boxes.find((b) => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+      if (hit) {
+        $('spanInfo').textContent = `Selected: ${hit.label} | start: ${hit.start} ms | duration: ${hit.dur} ms | share of trace: ${((hit.dur / hit.total) * 100).toFixed(1)}%`;
+      }
+    });
+
+    renderDiff();
+    drawFlame('v2');
+  </script>
+</body>
+</html>
