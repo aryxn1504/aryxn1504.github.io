@@ -27,7 +27,7 @@
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 8px; padding: 8px 13px; font: 600 12.5px/1 inherit; cursor: pointer; }
     .btn.active { background: var(--accent); color: #000; border-color: transparent; }
-    canvas { width: 100%; height: 290px; display: block; border-radius: 10px; border: 1px solid var(--line); background: #060608; cursor: pointer; }
+    canvas { width: 100%; height: 312px; display: block; border-radius: 10px; border: 1px solid var(--line); background: #060608; cursor: pointer; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
     th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; }
@@ -59,7 +59,7 @@
           <button class="btn active" id="btnV2" onclick="setRelease('v2')">Release v2.0 (p99 Regression)</button>
         </div>
       </div>
-      <canvas id="flame" width="1100" height="290"></canvas>
+      <canvas id="flame" width="1100" height="312"></canvas>
       <div id="spanInfo" class="hint mono" style="margin-top:9px;">Click any span bar on the flamegraph to inspect duration, service, and share of critical path.</div>
     </div>
 
@@ -80,7 +80,7 @@
         { id: 'auth', label: 'auth.verify_jwt', start: 4, dur: 12, depth: 1, color: '#60a5fa' },
         { id: 'guard', label: 'tokengate.guardrails', start: 18, dur: 8, depth: 1, color: '#60a5fa' },
         { id: 'rag', label: 'docpulse.hybrid_rag', start: 28, dur: 52, depth: 1, color: '#2ef2c8' },
-        { id: 'bm25', label: 'bm25.search', start: 30, dur: 14, depth: 2, color: '#a78bfa' },
+        { id: 'bm25', label: 'bm25.search', start: 30, dur: 14, depth: 3, color: '#a78bfa' },
         { id: 'hnsw', label: 'vectordb.hnsw_ann', start: 30, dur: 24, depth: 2, color: '#a78bfa' },
         { id: 'llm', label: 'groq.llama3_70b', start: 82, dur: 58, depth: 1, color: '#fbbf24' },
         { id: 'db', label: 'postgres.audit_log', start: 141, dur: 6, depth: 1, color: '#60a5fa' },
@@ -90,7 +90,7 @@
         { id: 'auth', label: 'auth.verify_jwt', start: 4, dur: 13, depth: 1, color: '#60a5fa' },
         { id: 'guard', label: 'tokengate.guardrails', start: 19, dur: 9, depth: 1, color: '#60a5fa' },
         { id: 'rag', label: 'docpulse.hybrid_rag', start: 30, dur: 204, depth: 1, color: '#f87171' },
-        { id: 'bm25', label: 'bm25.search', start: 32, dur: 15, depth: 2, color: '#a78bfa' },
+        { id: 'bm25', label: 'bm25.search', start: 32, dur: 15, depth: 3, color: '#a78bfa' },
         { id: 'hnsw', label: 'vectordb.hnsw_ann (REGRESSED)', start: 32, dur: 176, depth: 2, color: '#f87171' },
         { id: 'llm', label: 'groq.llama3_70b', start: 236, dur: 64, depth: 1, color: '#fbbf24' },
         { id: 'db', label: 'postgres.audit_log', start: 302, dur: 8, depth: 1, color: '#60a5fa' },
